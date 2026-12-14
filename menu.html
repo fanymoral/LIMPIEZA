@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffeaf2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4a2638" media="(prefers-color-scheme: dark)">
+<title>Menú y compra</title>
+<meta name="claude:search" content="App de menú semanal sin gluten con comidas y cenas para cada día, un recetario de platos caseros y una lista de la compra que se genera sola agrupada por secciones del súper, con casillas y botón para copiarla. Colores pastel rosa, lila y menta. Parecida a un planificador de comidas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffbfd;--ink:#3b2a35;--mut:#8f7a87;--main:#f7c6d8;--btn:#3b2a35;--soft:#fdf0f5;--acc:#f2a7c2;--line:#f8e6ee;--box:#f0c4d4;--card:#fff;--sh:0 6px 22px rgba(217,102,143,.10);--hd:linear-gradient(135deg,#ffeaf2,#f3eeff 60%,#e8f8f3);--hdsub:#d0628c;--mint:#9edcca}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1c1419;--ink:#f8edf2;--mut:#bba3ae;--main:#c25581;--btn:#fff;--soft:#2a1d24;--acc:#e48aab;--line:#3a2a33;--box:#8e5f72;--card:#241a20;--sh:none;--hd:linear-gradient(135deg,#4a2638,#352a4d 60%,#1f3b36);--hdsub:#ffb3cf;--mint:#7fcfb9}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+header{position:relative;overflow:hidden}
+header::before,header::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+header::before{width:220px;height:220px;right:-70px;top:-90px;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%)}
+header::after{width:160px;height:160px;left:-60px;bottom:-80px;background:radial-gradient(circle,rgba(255,255,255,.45),transparent 70%)}
+@media (prefers-color-scheme:dark){header::before,header::after{opacity:.12}}
+header .wrap{position:relative;z-index:1}
+.ill{display:block;filter:drop-shadow(0 8px 14px rgba(120,60,90,.12))}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ill{animation:floaty 5s ease-in-out infinite}
+header h1,header p{padding-right:104px}
+header .ill{position:absolute;right:2px;top:-10px;width:112px}
+.day{position:relative;overflow:hidden}
+.day::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--soft)}
+.day>*{position:relative;z-index:1}
+.meal span{display:flex;align-items:center}
+.meal span::before{content:"";display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--mint)}
+.meal+.meal span::before{background:#c9b6f2}
+.grp h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:3px}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--hd);padding:22px 0 22px;border-radius:0 0 32px 32px}
+header h1{margin:0;font-size:clamp(32px,9vw,44px);line-height:1.05}
+header h1 i{color:var(--hdsub)}
+header p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:4px;padding:4px;margin:16px 0 4px;background:var(--soft);border-radius:99px;position:sticky;top:8px;z-index:3;box-shadow:0 -12px 0 4px var(--bg)}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:99px;background:none;font-weight:600;color:var(--mut);font-size:15px;padding:0 4px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+</style>
+<header><div class="wrap">
+ <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="50" fill="#fff" opacity=".55"/><path d="M48 30c-4-6 4-10 0-16M60 30c-4-6 4-10 0-16M72 30c-4-6 4-10 0-16" stroke="#c9b6f2" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 56h84c0 26-18 42-42 42S18 82 18 56z" fill="#f7c6d8"/><path d="M26 62h68c-2 10-8 18-16 23" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="40" cy="52" r="9" fill="#9edcca"/><circle cx="56" cy="48" r="10" fill="#f5c36b"/><circle cx="74" cy="51" r="9" fill="#ef7f9e"/><path d="M84 44c6-6 14-4 16 0-6 4-12 4-16 0z" fill="#7fcfb9"/><rect x="44" y="96" width="32" height="6" rx="3" fill="#e9a9c0"/></svg>
+ <h1>Menú <i>y compra</i></h1>
+ <p id="sub">Todos los platos sin gluten</p>
+</div></header>
+<div class="wrap">
+ <div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">Menú</button><button role="tab" id="t2" aria-selected="false">Compra</button><button role="tab" id="t3" aria-selected="false">Platos</button><button role="tab" id="t4" aria-selected="false">Bebé</button></div>
+
+<style>
+h2{font-size:24px;margin:22px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:46px;border:0;border-radius:14px;background:var(--main);color:var(--btn);font-weight:600;padding:0 16px}
+.btn.alt{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.days{display:grid;gap:10px;margin-top:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:var(--sh)}
+.day.today{border-color:var(--acc)}
+.day h3{margin:0 0 6px;font-size:20px}
+.day h3 small{font-family:Manrope,system-ui,sans-serif;font-size:12px;color:var(--hdsub);font-weight:700;margin-left:6px}
+.meal{display:flex;align-items:center;gap:10px;margin-top:6px}
+.meal span{width:52px;font-size:13px;color:var(--mut);flex:none}
+.meal select{flex:1;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:0 10px;font-size:16px}
+.note{font-size:13px;color:var(--mut);margin:12px 0}
+</style>
+ <section id="v1">
+  <div class="row"><button class="btn" id="rand">Rellenar huecos al azar</button><button class="btn alt" id="clear">Vaciar semana</button></div>
+  <div class="days" id="days"></div>
+  <p class="note">Revisa siempre que pongan "sin gluten" los productos envasados: caldos, embutidos, especias, salsas y tomate frito.</p>
+ </section>
+
+<style>
+.grp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 14px;margin-top:10px;box-shadow:var(--sh)}
+.grp h3{font-size:18px;margin:10px 0 2px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+ul.chk li:last-child{border-bottom:0}
+ul.chk label{display:flex;gap:12px;align-items:center;padding:10px 0;min-height:46px;flex:1;cursor:pointer}
+ul.chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1.5px solid var(--box);border-radius:50%;flex:none;margin:0;display:grid;place-content:center}
+ul.chk input:checked{background:var(--acc);border-color:var(--acc)}
+ul.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+ul.chk label span{display:inline-block}ul.chk label span::first-letter{text-transform:uppercase}
+ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
+.cnt{font-size:12px;color:var(--mut);flex:none;padding-left:6px}
+.del{border:0;background:none;color:var(--mut);width:44px;height:44px;font-size:20px;flex:none}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px;font-size:16px}
+.prog{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:var(--mint);border-radius:99px;width:0;transition:width .3s}
+.msg{font-size:13px;color:var(--hdsub);align-self:center}
+</style>
+ <section id="v2" hidden>
+  <div class="prog"><i id="pb"></i></div>
+  <p class="note" id="pt" style="margin-top:6px"></p>
+  <div class="row"><button class="btn" id="copy">Copiar lista</button><a class="btn alt" id="wa" style="display:inline-flex;align-items:center;text-decoration:none" href="#">WhatsApp</a><button class="btn alt" id="reset">Nueva compra</button><span class="msg" id="cm"></span></div>
+  <div class="add"><input id="ex" placeholder="Añadir algo a la lista" aria-label="Añadir a la lista"><button class="btn" id="exb">Añadir</button></div>
+  <div id="shop"></div>
+  <h2>Básicos de cada semana</h2>
+  <p class="note" style="margin-top:0">Siempre entran en la lista. Quita o añade los tuyos.</p>
+  <div class="grp"><ul class="chk" id="basics"></ul></div>
+  <div class="add"><input id="bx" placeholder="Nuevo básico" aria-label="Nuevo básico"><button class="btn" id="bxb">Añadir</button></div>
+ </section>
+
+<style>
+.dish{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:8px;display:flex;gap:8px;align-items:flex-start}
+.dish div{flex:1}
+.dish b{display:block}
+.dish small{color:var(--mut);font-size:13px}
+.form{background:var(--card);border:1px solid var(--acc);border-radius:20px;padding:14px;margin-top:12px}
+.form input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 12px;font-size:16px;margin-top:8px}
+</style>
+ <section id="v3" hidden>
+  <div class="form">
+   <h3 style="margin:0">Añadir un plato tuyo</h3>
+   <input id="dn" placeholder="Nombre: Pollo al curry con arroz" aria-label="Nombre del plato">
+   <input id="di" placeholder="Ingredientes separados por comas: pollo, arroz, curry" aria-label="Ingredientes">
+   <div class="row"><button class="btn" id="db">Guardar plato</button></div>
+  </div>
+  <div id="dishes"></div>
+ </section>
+
+<style>
+.info{background:var(--soft);border-radius:20px;padding:14px 16px;margin-top:12px}
+.info h3{margin:0 0 4px;font-size:19px}
+.info ul{margin:6px 0;padding-left:20px}.info li{margin:5px 0}
+.info.warn{background:var(--card);border:1.5px solid var(--acc)}
+.fd{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+.fd:last-child{border-bottom:0}
+.fd div{flex:1}.fd small{display:block;color:var(--mut);font-size:12.5px}
+.st{display:flex;gap:4px;flex:none}
+.st button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;color:var(--mut)}
+.st button.on[data-v=ok]{background:var(--mint);border-color:var(--mint);color:#1d3b33}
+.st button.on[data-v=no]{background:#f5d38a;border-color:#f5d38a;color:#4a3510}
+.st button.on[data-v=re]{background:#ef7f9e;border-color:#ef7f9e;color:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:8px}
+.src{font-size:12.5px;color:var(--mut);margin-top:14px}
+.src a{color:var(--hdsub)}
+</style>
+ <section id="v4" hidden>
+  <div class="info warn"><h3>Antes de empezar</h3>
+   <p style="margin:4px 0">La Asociación Española de Pediatría considera que para la mayoría de bebés lo adecuado es empezar hacia los <b>6 meses</b>. En bebés con leche de fórmula se puede valorar empezar desde los <b>4 meses</b>, según cada caso. Pregúntale a tu pediatra antes de darle el primer alimento.</p></div>
+  <div class="info"><h3>Cómo hacerlo</h3><ul>
+   <li>Un alimento nuevo cada 2 o 3 días, para ver cómo le sienta.</li>
+   <li>La leche sigue siendo lo principal: la comida la complementa, no la sustituye.</li>
+   <li>La fruta, entera: chafada, rallada o cocida. Nada de zumos.</li>
+   <li>Sin sal, sin azúcar y sin miel.</li>
+   <li>Con cuchara, no en el biberón, y siempre sentado y vigilado.</li>
+  </ul></div>
+  <div class="info"><h3>Primeras frutas</h3><ul>
+   <li><b>Plátano</b> maduro, chafado con el tenedor.</li>
+   <li><b>Pera</b> muy madura rallada, o cocida y triturada.</li>
+   <li><b>Manzana</b> cocida o asada y triturada. Nunca cruda en trozos.</li>
+   <li><b>Melocotón o nectarina</b> muy maduros, sin piel y chafados.</li>
+   <li><b>Mango</b> maduro chafado.</li>
+   <li><b>Aguacate</b> chafado, aunque no es dulce suele gustarles.</li>
+  </ul></div>
+  <div class="info"><h3>El gluten</h3><p style="margin:4px 0">Se puede introducir en cualquier momento entre los 4 y los 12 meses, poco a poco y en pequeñas cantidades. Como en casa hay celiaquía, pregúntale al pediatra cuándo y cómo hacerlo con tu hijo.</p></div>
+  <div class="info warn"><h3>No darle antes del año</h3><ul>
+   <li>Miel, por riesgo de botulismo.</li>
+   <li>Sal, azúcar, zumos ni leche de vaca como bebida.</li>
+   <li>Espinacas ni acelgas, por los nitratos.</li>
+   <li>Frutos secos enteros, uvas o tomates cherry enteros ni trozos de fruta cruda dura: riesgo de atragantamiento.</li>
+   <li>Pez espada, emperador, tiburón, atún rojo ni lucio: evítalos también en los años siguientes, por el mercurio.</li>
+  </ul></div>
+  <h2>Lo que va probando</h2>
+  <p class="note" style="margin-top:0" id="bcount"></p>
+  <div class="legend"><span><b>✓</b> le gusta</span><span><b>✗</b> no le gusta</span><span><b>!</b> le sentó mal</span></div>
+  <div id="foods"></div>
+  <p class="src">Fuentes: <a href="https://www.aeped.es/sites/default/files/documentos/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final.pdf">AEP, recomendaciones sobre alimentación complementaria</a> · <a href="https://enfamilia.aeped.es/printpdf/edades-etapas/alimentacion-complementaria-0">En Familia (AEP)</a> · <a href="https://www.dsca.gob.es/es/consumo/informacion-persona-consumidora/recomendaciones-alimentarias/recomendaciones-consumo-presencia-nitratos-hortalizas">Ministerio de Consumo, nitratos en hortalizas</a>. Esta guía no sustituye al pediatra.</p>
+ </section>
+ <div style="height:40px"></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const DISHES=[
+['Lentejas con verduras','lentejas, zanahoria, patatas, cebolla, pimiento, chorizo sin gluten'],
+['Garbanzos con espinacas y huevo','garbanzos cocidos, espinacas, ajo, pimentón, huevos'],
+['Arroz con pollo','arroz, muslos de pollo, pimiento, tomate triturado, guisantes'],
+['Tortilla de patatas y ensalada','patatas, huevos, cebolla, lechuga, tomate'],
+['Merluza al horno con patatas','merluza, patatas, cebolla, limón'],
+['Pollo al limón con arroz','pechugas de pollo, limón, ajo, arroz'],
+['Crema de calabacín y tortilla francesa','calabacín, puerro, patatas, quesitos sin gluten, huevos'],
+['Salmón con verduras al horno','salmón, calabacín, berenjena, pimiento'],
+['Paella mixta','arroz, muslos de pollo, gambas, calamar, judías verdes, tomate triturado'],
+['Pisto con huevo','calabacín, pimiento, cebolla, tomate triturado, huevos'],
+['Albóndigas en salsa con arroz','carne picada, huevos, pan rallado sin gluten, cebolla, tomate triturado, arroz'],
+['Lomo con pimientos y patatas','lomo de cerdo, pimiento, patatas'],
+['Sopa de pollo con arroz','carcasa de pollo, zanahoria, puerro, arroz'],
+['Ensalada de quinoa con atún','quinoa, tomate, pepino, aguacate, atún en lata'],
+['Hamburguesas caseras con ensalada','carne picada, lechuga, tomate, pan de hamburguesa sin gluten'],
+['Patatas a la riojana','patatas, chorizo sin gluten, pimiento, cebolla'],
+['Revuelto de champiñones y gambas','champiñones, gambas, huevos'],
+['Pizza casera sin gluten','base de pizza sin gluten, tomate triturado, mozzarella, jamón cocido sin gluten'],
+['Pasta sin gluten con tomate y atún','pasta sin gluten, tomate triturado, atún en lata'],
+['Crema de calabaza','calabaza, zanahoria, cebolla, patatas'],
+['Dorada a la plancha con ensalada','dorada, lechuga, tomate, limón'],
+['Puré de verduras y pechuga a la plancha','pechugas de pollo, judías verdes, zanahoria, patatas'],
+['Fajitas de pollo con tortillas de maíz','tortillas 100 % maíz, pechugas de pollo, pimiento, cebolla'],
+['Huevos rotos con jamón','patatas, huevos, jamón serrano']
+].map((d,i)=>({id:'p'+i,n:d[0],ing:d[1].split(',').map(s=>s.trim())}));
+const SECT=[['Fruta y verdura',/zanahoria|patata|cebolla|pimiento|espinaca|ajo|lechuga|tomate$|calabac|puerro|berenjena|judías|limón|pepino|aguacate|champiñ|calabaza|fruta/i],['Carne',/pollo|carne|lomo|chorizo|jamón/i],['Pescado',/merluza|salmón|gamba|calamar|dorada/i],['Huevos y lácteos',/huevo|leche|yogur|quesit|mozzarella|queso/i],['Sin gluten',/sin gluten|maíz/i],['Despensa',/./]];
+const sect=n=>{if(/sin gluten|100 % maíz/i.test(n))return 'Sin gluten';for(const s of SECT)if(s[1].test(n))return s[0];return 'Despensa';};
+let S;try{S=JSON.parse(localStorage.getItem('menu-gf'))}catch(e){}
+if(!S||!S.plan)S={plan:{},own:[],chk:{},extra:[],basics:['Pan sin gluten','Leche','Fruta variada','Yogures','Aceite de oliva','Leche de fórmula','Pañales','Toallitas']};
+const save=()=>{try{localStorage.setItem('menu-gf',JSON.stringify(S))}catch(e){}};
+const all=()=>DISHES.concat(S.own);
+const find=id=>all().find(d=>d.id===id);
+
+function renderMenu(){
+ const opts=all().slice().sort((a,b)=>a.n.localeCompare(b.n));
+ const today=(new Date().getDay()+6)%7;
+ const sel=(k)=>'<select data-k="'+k+'" aria-label="Plato"><option value="">Sin elegir</option>'+opts.map(d=>'<option value="'+d.id+'"'+(S.plan[k]===d.id?' selected':'')+'>'+esc(d.n)+'</option>').join('')+'</select>';
+ $('days').innerHTML=DN.map((d,i)=>'<div class="day'+(i===today?' today':'')+'"><h3>'+d+(i===today?'<small>hoy</small>':'')+'</h3><div class="meal"><span>Comida</span>'+sel(i+'c')+'</div><div class="meal"><span>Cena</span>'+sel(i+'n')+'</div></div>').join('');
+}
+function items(){
+ const m={};
+ Object.values(S.plan).forEach(id=>{const d=find(id);if(d)d.ing.forEach(x=>{const k=x.toLowerCase();m[k]=m[k]||{n:x,c:0};m[k].c++;});});
+ S.extra.forEach(x=>{const k=x.toLowerCase();m[k]=m[k]||{n:x,c:0,e:1};m[k].e=1;});
+ S.basics.forEach(x=>{const k=x.toLowerCase();if(!m[k])m[k]={n:x,c:0,b:1};});
+ return Object.values(m);
+}
+function renderShop(){
+ const L=items(),g={};
+ L.forEach(i=>{const s=sect(i.n);(g[s]=g[s]||[]).push(i);});
+ const order=['Fruta y verdura','Carne','Pescado','Huevos y lácteos','Sin gluten','Despensa'];
+ $('shop').innerHTML=L.length?order.filter(s=>g[s]).map(s=>'<div class="grp"><h3>'+s+'</h3><ul class="chk">'+g[s].sort((a,b)=>a.n.localeCompare(b.n)).map(i=>{const k=i.n.toLowerCase();return '<li><label><input type="checkbox" data-c="'+esc(k)+'"'+(S.chk[k]?' checked':'')+'><span>'+esc(i.n)+'</span></label>'+(i.c>1?'<span class="cnt">×'+i.c+' platos</span>':'')+(i.e?'<button class="del" data-ex="'+esc(i.n)+'" aria-label="Quitar">×</button>':'')+'</li>';}).join('')+'</ul></div>').join(''):'<p class="note">Elige platos en el menú y aquí saldrá la lista.</p>';
+ const done=L.filter(i=>S.chk[i.n.toLowerCase()]).length;
+ $('pb').style.width=(L.length?done/L.length*100:0)+'%';
+ $('pt').textContent=done+' de '+L.length+' cosas en el carro';
+ $('basics').innerHTML=S.basics.map((b,i)=>'<li><label><span>'+esc(b)+'</span></label><button class="del" data-b="'+i+'" aria-label="Quitar básico">×</button></li>').join('');
+ const n=Object.values(S.plan).filter(Boolean).length;
+ $('sub').textContent=n?n+' de 14 comidas planificadas · todo sin gluten':'Todos los platos sin gluten';
+}
+function renderDishes(){
+ $('dishes').innerHTML='<h2>Tus platos</h2>'+(S.own.length?S.own.map(d=>'<div class="dish"><div><b>'+esc(d.n)+'</b><small>'+esc(d.ing.join(', '))+'</small></div><button class="del" data-d="'+d.id+'" aria-label="Borrar plato">×</button></div>').join(''):'<p class="note">Todavía no has añadido platos tuyos.</p>')+'<h2>Recetario</h2>'+DISHES.map(d=>'<div class="dish"><div><b>'+esc(d.n)+'</b><small>'+esc(d.ing.join(', '))+'</small></div></div>').join('');
+}
+function render(){renderMenu();renderShop();renderDishes();if(typeof renderBaby==='function')renderBaby();}
+$('days').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.value)S.plan[k]=e.target.value;else delete S.plan[k];save();renderShop();});
+$('rand').onclick=()=>{
+ const used=new Set(Object.values(S.plan));
+ let pool=all().filter(d=>!used.has(d.id)).sort(()=>Math.random()-.5);
+ for(let i=0;i<7;i++)['c','n'].forEach(t=>{const k=i+t;if(!S.plan[k]){if(!pool.length)pool=all().slice().sort(()=>Math.random()-.5);S.plan[k]=pool.pop().id;}});
+ save();render();
+};
+$('clear').onclick=()=>{const b=$('clear');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿Seguro? Toca otra vez';return;}b.dataset.sure='';b.textContent='Vaciar semana';S.plan={};save();render();};
+$('shop').addEventListener('change',e=>{const k=e.target.dataset.c;if(!k)return;if(e.target.checked)S.chk[k]=1;else delete S.chk[k];save();renderShop();});
+$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;S.extra=S.extra.filter(x=>x!==b.dataset.ex);save();renderShop();});
+function addEx(){const v=$('ex').value.trim();if(!v)return;S.extra.push(v);$('ex').value='';save();renderShop();}
+$('exb').onclick=addEx;$('ex').addEventListener('keydown',e=>{if(e.key==='Enter')addEx();});
+function addB(){const v=$('bx').value.trim();if(!v)return;S.basics.push(v);$('bx').value='';save();renderShop();}
+$('bxb').onclick=addB;$('bx').addEventListener('keydown',e=>{if(e.key==='Enter')addB();});
+$('basics').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;S.basics.splice(+b.dataset.b,1);save();renderShop();});
+$('reset').onclick=()=>{S.chk={};S.extra=[];save();renderShop();};
+function listTxt(){const L=items().filter(i=>!S.chk[i.n.toLowerCase()]),g={};L.forEach(i=>{const s=sect(i.n);(g[s]=g[s]||[]).push(i.n);});return 'Lista de la compra\n'+Object.keys(g).map(s=>'\n'+s+':\n'+g[s].map(x=>'- '+x).join('\n')).join('\n');}
+$('wa').onclick=()=>{$('wa').href='https://wa.me/?text='+encodeURIComponent(listTxt());};
+$('copy').onclick=()=>{
+ const L=items().filter(i=>!S.chk[i.n.toLowerCase()]),g={};
+ L.forEach(i=>{const s=sect(i.n);(g[s]=g[s]||[]).push(i.n);});
+ const t='Lista de la compra\n'+Object.keys(g).map(s=>'\n'+s+':\n'+g[s].map(x=>'- '+x).join('\n')).join('\n');
+ const ok=()=>{$('cm').textContent='Copiada';setTimeout(()=>{$('cm').textContent=''},2000);};
+ try{navigator.clipboard.writeText(t).then(ok,()=>{fb(t);ok();});}catch(er){fb(t);ok();}
+};
+function fb(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();}
+$('db').onclick=()=>{const n=$('dn').value.trim(),ing=$('di').value.split(',').map(s=>s.trim()).filter(Boolean);if(!n){$('dn').focus();return;}if(!ing.length){$('di').focus();return;}S.own.push({id:'o'+Date.now(),n,ing});$('dn').value='';$('di').value='';save();render();};
+$('dishes').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿?';return;}S.own=S.own.filter(d=>d.id!==b.dataset.d);Object.keys(S.plan).forEach(k=>{if(S.plan[k]===b.dataset.d)delete S.plan[k];});save();render();});
+
+const FOODS=[['Frutas',['Plátano','Pera','Manzana cocida','Melocotón','Mango','Aguacate','Ciruela','Sandía','Melón','Mandarina','Fresas']],['Verduras',['Calabaza','Calabacín','Zanahoria','Patata','Boniato','Judías verdes','Brócoli','Puerro']],['Cereales y legumbres',['Arroz','Maíz','Lentejas','Garbanzos']],['Carne y pescado',['Pollo','Pavo','Ternera','Merluza','Salmón']],['Alérgenos frecuentes',['Huevo','Gluten (con el pediatra)','Yogur natural','Crema de frutos secos','Sésamo']]];
+S.baby=S.baby||{};
+function renderBaby(){
+ let n=0,bad=0;
+ $('foods').innerHTML=FOODS.map(g=>'<div class="grp"><h3>'+g[0]+'</h3>'+g[1].map(f=>{const b=S.baby[f];if(b){n++;if(b.v==='re')bad++;}return '<div class="fd"><div>'+esc(f)+(b?'<small>Probado el '+b.d+(b.v==='re'?' · coméntalo con el pediatra':'')+'</small>':'')+'</div><div class="st">'+[['ok','✓','Le gusta'],['no','✗','No le gusta'],['re','!','Le sentó mal']].map(o=>'<button data-f="'+esc(f)+'" data-v="'+o[0]+'" aria-label="'+o[2]+'" class="'+(b&&b.v===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</div></div>';}).join('')+'</div>').join('');
+ $('bcount').textContent=n?n+' alimentos probados'+(bad?' · '+bad+(bad===1?' le sentó mal':' le sentaron mal'):''):'Marca cada alimento la primera vez que lo pruebe.';
+}
+$('foods').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f,v=b.dataset.v,c=S.baby[f];if(c&&c.v===v)delete S.baby[f];else{const t=new Date();S.baby[f]={v,d:c?c.d:t.getDate()+'/'+(t.getMonth()+1)+'/'+t.getFullYear()};}save();renderBaby();});
+
+function tab(n){[1,2,3,4].forEach(i=>{$('t'+i).setAttribute('aria-selected',i===n);$('v'+i).hidden=i!==n;});if(n===2)renderShop();}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);$('t4').onclick=()=>tab(4);
+render();
+}
+</script>
+</body>
+</html>

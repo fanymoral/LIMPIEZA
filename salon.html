@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6ebe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1e1f" media="(prefers-color-scheme: dark)">
+<title>Nail Glam · Stock y precios</title>
+<meta name="claude:search" content="App para un salón de uñas con dos partes: control de stock de materiales con avisos de mínimo y lista de compra automática, y calculadora de precios que muestra el coste, la ganancia y la ganancia por hora de cada servicio. Estilo elegante en rosa empolvado, dorado y crema. Parecido a un inventario y una hoja de rentabilidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf7f2;--ink:#3a2a2b;--mut:#8c7774;--rose:#c58f8c;--rose2:#f4e2de;--gold:#b8975a;--line:#eedfd8;--card:#fff;--ok:#7aa58c;--bad:#c4626a;--sh:0 6px 22px rgba(120,80,70,.08);--hd:linear-gradient(135deg,#f6e3df,#f8efe5 60%,#efe4d3)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1d1617;--ink:#f6ece8;--mut:#b8a39f;--rose:#d9a19e;--rose2:#33262a;--gold:#d4b57a;--line:#3a2d2f;--card:#261d1f;--sh:none;--hd:linear-gradient(135deg,#3d2a2d,#342a26 60%,#2e2a22)}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+header{position:relative;overflow:hidden}
+header::before,header::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+header::before{width:220px;height:220px;right:-70px;top:-90px;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%)}
+header::after{width:160px;height:160px;left:-60px;bottom:-80px;background:radial-gradient(circle,rgba(255,255,255,.45),transparent 70%)}
+@media (prefers-color-scheme:dark){header::before,header::after{opacity:.12}}
+header .wrap{position:relative;z-index:1}
+.ill{display:block;filter:drop-shadow(0 8px 14px rgba(120,60,90,.12))}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ill{animation:floaty 5s ease-in-out infinite}
+header h1,header p{padding-right:104px}
+header .ill{position:absolute;right:4px;top:-8px;width:110px}
+h2::after{content:"";display:block;width:44px;height:3px;border-radius:3px;background:var(--gold);margin-top:6px}
+.it{position:relative;overflow:hidden}
+.it::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rose2)}
+.it.low::before{background:var(--bad)}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--hd);padding:22px 0 20px;border-radius:0 0 30px 30px}
+header h1{margin:0;font-size:clamp(32px,9vw,42px);line-height:1.05}
+header h1 i{color:var(--rose)}
+header p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.kp div{background:rgba(255,255,255,.45);border:1px solid var(--line);border-radius:18px;padding:10px 14px}
+@media (prefers-color-scheme:dark){.kp div{background:rgba(255,255,255,.05)}}
+.kp b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.1}
+.kp span{font-size:12px;color:var(--mut)}
+.tabs{display:flex;gap:4px;padding:4px;margin:16px 0 4px;background:var(--rose2);border-radius:99px;position:sticky;top:8px;z-index:3;box-shadow:0 -12px 0 4px var(--bg)}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:99px;background:none;font-weight:500;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+</style>
+<header><div class="wrap">
+ <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><circle cx="62" cy="62" r="50" fill="#fff" opacity=".5"/><rect x="50" y="14" width="22" height="38" rx="6" fill="#3a2a2b"/><rect x="54" y="18" width="4" height="28" rx="2" fill="#fff" opacity=".25"/><path d="M40 58q0-8 8-8h26q8 0 8 8v40q0 12-12 12H52q-12 0-12-12z" fill="#c58f8c"/><path d="M46 62h8v38h-8z" fill="#fff" opacity=".28" rx="4"/><rect x="40" y="50" width="42" height="6" rx="3" fill="#b8975a"/><path d="M98 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#b8975a"/><path d="M20 78l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#b8975a"/><circle cx="96" cy="88" r="5" fill="#f4e2de"/></svg>
+ <h1>Nail Glam <i>stock</i></h1>
+ <p>Materiales, lista de compra y cuánto ganas con cada servicio</p>
+ <div class="kp"><div><b id="k1">0</b><span>productos por reponer</span></div><div><b id="k2">0 €</b><span>ganancia media por hora</span></div></div>
+</div></header>
+
+<style>
+h2{font-size:26px;margin:24px 0 8px}
+h3{font-size:21px;margin:22px 0 6px}
+.bar{display:flex;gap:8px;margin-top:12px}
+.bar input{flex:1}
+input,select{min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px;font-size:16px;width:100%}
+.btn{min-height:46px;border:0;border-radius:14px;background:var(--rose);color:#fff;font-weight:500;padding:0 16px;white-space:nowrap}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:40px;padding:0 12px;font-size:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips button{flex:none;min-height:38px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:14px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:8px;margin-top:8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh)}
+.it.low{border-color:var(--bad)}
+.it .nm{flex:1;border:0;background:none;text-align:left;padding:4px 0;min-height:44px}
+.it .nm b{display:block;font-weight:500}
+.it .nm small{color:var(--mut);font-size:12.5px}
+.it .nm em{font-style:normal;color:var(--bad);font-weight:600;font-size:12px;margin-left:6px}
+.qty{display:flex;align-items:center;gap:4px;flex:none}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px;line-height:1}
+.qty span{min-width:34px;text-align:center;font-weight:600;font-size:17px}
+.panel{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:16px;margin-top:12px;box-shadow:var(--sh)}
+.panel[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+label.f input,label.f select{margin-top:4px;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.shop{background:var(--rose2);border-radius:20px;padding:14px 16px;margin-top:10px}
+.shop li{margin:6px 0}
+.shop ul{padding-left:20px;margin:6px 0}
+.tot{font-weight:600;margin-top:8px}
+.msg{font-size:13px;color:var(--ok);margin-left:6px}
+.note{font-size:13px;color:var(--mut);margin:10px 0}
+</style>
+<div class="wrap">
+ <div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">Stock</button><button role="tab" id="t2" aria-selected="false">Precios</button></div>
+
+ <section id="v1">
+  <div class="bar"><input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto"><button class="btn" id="new">Añadir</button></div>
+  <div class="panel" id="ed" hidden>
+   <h3 id="edt" style="margin-top:0">Nuevo producto</h3>
+   <label class="f">Nombre<input id="fn" placeholder="Base rubber"></label>
+   <div class="grid2">
+    <label class="f">Categoría<select id="fc"></select></label>
+    <label class="f">Unidad<input id="fu" placeholder="botes"></label>
+    <label class="f">Tengo<input id="fq" type="number" inputmode="decimal" min="0"></label>
+    <label class="f">Mínimo<input id="fm" type="number" inputmode="decimal" min="0"></label>
+   </div>
+   <div class="grid2"><label class="f">Precio por unidad (€)<input id="fp" type="number" inputmode="decimal" min="0" step="0.01"></label><label class="f">Caduca (opcional)<input id="fx" type="date"></label></div>
+   <label class="f">Dónde lo compro (opcional)<input id="fv" placeholder="Tienda o web del proveedor"></label>
+   <div class="row"><button class="btn" id="save">Guardar</button><button class="btn alt" id="cancel">Cancelar</button><button class="btn alt" id="del" style="margin-left:auto;color:var(--bad)">Borrar</button></div>
+  </div>
+  <div class="chips" id="cats"></div>
+  <div class="list" id="items"></div>
+  <h2>Lista de compra</h2>
+  <div class="shop" id="shop"></div>
+  <p class="note">Los productos y cantidades de partida son de ejemplo: cámbialos por los tuyos tocando el nombre.</p>
+ </section>
+
+<style>
+.svc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:10px;box-shadow:var(--sh)}
+.svc .top{display:flex;gap:8px;align-items:center}
+.svc .top input{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;border:0;background:none;padding:0;min-height:40px}
+.svc .x{border:0;background:none;color:var(--mut);width:44px;height:44px;font-size:20px;flex:none}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g3 label{font-size:12px;color:var(--mut)}
+.g3 input{margin-top:3px;min-height:42px;padding:0 8px;color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.res div{background:var(--rose2);border-radius:14px;padding:8px 12px}
+.res b{display:block;font-size:18px}
+.res span{font-size:12px;color:var(--mut)}
+.meter{height:8px;background:var(--rose2);border-radius:99px;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px}
+.sug{font-size:13.5px;margin-top:8px}
+.sug b{color:var(--gold)}
+.costs .r{display:flex;gap:8px;margin-top:8px}
+.costs .r input:first-child{flex:2}.costs .r input:nth-child(2){flex:1}
+</style>
+ <section id="v2" hidden>
+  <h2>Tus gastos fijos al mes</h2>
+  <div class="svc costs"><div id="costs"></div>
+   <div class="row" style="margin-top:10px"><button class="btn alt sm" id="addc">Añadir gasto</button></div>
+   <div class="grid2" style="margin-top:12px">
+    <label class="f">Horas de trabajo al mes<input id="hrs" type="number" inputmode="decimal" min="1"></label>
+    <label class="f">Quiero ganar (€/hora)<input id="goal" type="number" inputmode="decimal" min="0"></label>
+   </div>
+   <label class="f" style="display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--ink)"><input id="iva" type="checkbox" style="width:22px;min-height:22px;accent-color:var(--rose)"> Mis precios incluyen IVA (21 %)</label>
+   <p class="sug">Cada hora de trabajo te cuesta <b id="ch">0 €</b> en gastos fijos.</p>
+  </div>
+  <h2>Tus servicios</h2>
+  <div id="svcs"></div>
+  <div class="row"><button class="btn" id="adds">Añadir servicio</button></div>
+  <p class="note">Precios de tus servicios ya puestos. Los minutos, el coste de material y los gastos fijos son de ejemplo: pon los tuyos. Las horas al mes salen de tu horario de lunes a viernes.</p>
+ </section>
+
+<style>
+details.bk{margin:26px 0 40px;border:1px solid var(--line);border-radius:18px;padding:0 14px;background:var(--card)}
+details.bk summary{min-height:50px;display:flex;align-items:center;font-weight:500;cursor:pointer}
+details.bk textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);font-size:13px}
+</style>
+ <details class="bk"><summary>Copia de seguridad</summary>
+  <p class="note">Tus datos se guardan solo en este móvil. Copia este texto y guárdalo en Notas de vez en cuando; para recuperarlo, pégalo aquí y toca Restaurar.</p>
+  <textarea id="bk" aria-label="Copia de seguridad"></textarea>
+  <div class="row" style="margin-bottom:14px"><button class="btn sm" id="cp">Copiar</button><button class="btn alt sm" id="rs">Restaurar</button><span class="msg" id="bm"></span></div>
+ </details>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>(Math.round(n*100)/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n;};
+const CATS=['Esmaltes y geles','Bases y tops','Preparación','Limas y pulido','Desechables','Herramientas','Pies','Otros'];
+const DEF={items:[
+['Semipermanente (colores)','Esmaltes y geles',24,10,'botes',6.5],['Gel constructor','Esmaltes y geles',2,1,'botes',18],['Acrigel','Esmaltes y geles',2,1,'tubos',16],['Base rubber','Bases y tops',2,1,'botes',9],['Top coat','Bases y tops',2,1,'botes',9],['Primer sin ácido','Preparación',1,1,'botes',7],['Deshidratador','Preparación',1,1,'botes',6],['Cleaner','Preparación',1,1,'litros',8],['Acetona pura','Preparación',1,1,'litros',6],['Aceite de cutícula','Preparación',2,1,'botes',5],['Limas 100/180','Limas y pulido',30,15,'uds',0.4],['Limas 180/240','Limas y pulido',30,15,'uds',0.4],['Bloques pulidores','Limas y pulido',15,10,'uds',0.3],['Palitos de naranjo','Desechables',80,40,'uds',0.03],['Toallitas sin pelusa','Desechables',300,150,'uds',0.01],['Papel de aluminio','Desechables',1,1,'rollos',3],['Guantes de nitrilo','Desechables',1,1,'cajas',7],['Mascarillas','Desechables',30,20,'uds',0.1],['Tips','Herramientas',1,1,'cajas',8],['Fresas de torno','Herramientas',4,2,'uds',4],['Lijas para pies','Pies',20,10,'uds',0.3],['Separadores de dedos','Pies',20,10,'pares',0.15]
+].map((a,i)=>({id:'i'+i,n:a[0],c:a[1],q:a[2]<=a[3]?a[3]+1:a[2],m:a[3],u:a[4],p:a[5]})),
+svcs:[['Semipermanente',20,60,1.5],['Acrigel',28,90,3.5],['Gel refuerzo',22,75,2.5],['Pies',18,60,1.5]].map((a,i)=>({id:'s'+i,n:a[0],p:a[1],t:a[2],m:a[3]})),
+costs:[['Alquiler',300],['Luz y agua',60],['Cuota de autónomos',230],['Seguro y gestoría',50]],
+hrs:100,goal:12};
+let D;
+try{D=JSON.parse(localStorage.getItem('ng-data'))}catch(e){}
+if(!D||!D.items)D=JSON.parse(JSON.stringify(DEF));
+const save=()=>{try{localStorage.setItem('ng-data',JSON.stringify(D))}catch(e){}};
+let cat='Todo',edit=null;
+
+$('fc').innerHTML=CATS.map(c=>'<option>'+c+'</option>').join('');
+function low(i){return i.q<=i.m;}
+function exp(i){if(!i.x)return '';const d=Math.round((new Date(i.x+'T12:00')-new Date())/864e5);return d<0?' · <em>Caducado</em>':d<=30?' · <em>Caduca en '+d+' días</em>':' · caduca '+i.x.split('-').reverse().join('/');}
+function renderStock(){
+ const q=$('q').value.trim().toLowerCase();
+ const cs=['Todo','Por reponer'].concat(CATS.filter(c=>D.items.some(i=>i.c===c)));
+ $('cats').innerHTML=cs.map(c=>'<button data-c="'+esc(c)+'" class="'+(c===cat?'on':'')+'">'+esc(c)+'</button>').join('');
+ const list=D.items.filter(i=>(cat==='Todo'||(cat==='Por reponer'?low(i):i.c===cat))&&(!q||i.n.toLowerCase().includes(q))).sort((a,b)=>(low(b)-low(a))||a.n.localeCompare(b.n));
+ $('items').innerHTML=list.length?list.map(i=>'<div class="it'+(low(i)?' low':'')+'"><button class="nm" data-e="'+i.id+'"><b>'+esc(i.n)+(low(i)?'<em>Reponer</em>':'')+'</b><small>'+esc(i.c)+' · mín. '+i.m+' '+esc(i.u)+(i.v?' · '+esc(i.v):'')+exp(i)+'</small></button><div class="qty"><button data-d="'+i.id+'" aria-label="Quitar uno">−</button><span>'+i.q+'</span><button data-a="'+i.id+'" aria-label="Añadir uno">+</button></div></div>').join(''):'<p class="note">No hay productos aquí.</p>';
+ const L=D.items.filter(low);
+ let tot=0;
+ const li=L.map(i=>{const b=Math.max(1,Math.ceil(i.m*2-i.q));tot+=b*i.p;return{t:b+' '+i.u+' · '+i.n,c:b*i.p};});
+ $('shop').innerHTML=L.length?'<ul>'+li.map(x=>'<li>'+esc(x.t)+(x.c?' <span style="color:var(--mut)">('+eur(x.c)+')</span>':'')+'</li>').join('')+'</ul><div class="tot">Total aproximado: '+eur(tot)+'</div><div class="row"><button class="btn sm" id="cpl">Copiar lista</button><a class="btn sm alt" style="display:inline-flex;align-items:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(shopTxt())+'">Enviar por WhatsApp</a><span class="msg" id="lm"></span></div>':'<p style="margin:4px 0">Todo en orden, no hace falta comprar nada.</p>';
+ $('k1').textContent=L.length;
+ $('shop').insertAdjacentHTML('beforeend','<p class="note" style="margin-bottom:0">Valor de todo lo que tienes en stock: '+eur(D.items.reduce((a,i)=>a+i.q*i.p,0))+'</p>');
+}
+function openEd(i){
+ edit=i?i.id:null;$('edt').textContent=i?'Editar producto':'Nuevo producto';
+ $('fn').value=i?i.n:'';$('fc').value=i?i.c:(cat!=='Todo'&&cat!=='Por reponer'?cat:CATS[0]);$('fu').value=i?i.u:'uds';$('fq').value=i?i.q:'';$('fm').value=i?i.m:'';$('fp').value=i?i.p:'';$('fx').value=i&&i.x?i.x:'';$('fv').value=i&&i.v?i.v:'';
+ $('del').hidden=!i;$('ed').hidden=false;$('fn').focus();
+}
+$('new').onclick=()=>openEd(null);
+$('cancel').onclick=()=>{$('ed').hidden=true;};
+$('save').onclick=()=>{
+ const n=$('fn').value.trim();if(!n){$('fn').focus();return;}
+ const o={n,c:$('fc').value,u:$('fu').value.trim()||'uds',q:num($('fq').value),m:num($('fm').value),p:num($('fp').value),x:$('fx').value,v:$('fv').value.trim()};
+ if(edit)Object.assign(D.items.find(x=>x.id===edit),o);else D.items.push(Object.assign({id:'i'+Date.now()},o));
+ save();$('ed').hidden=true;renderStock();
+};
+$('del').onclick=()=>{if(!edit)return;if($('del').dataset.sure!=='1'){$('del').dataset.sure='1';$('del').textContent='¿Seguro?';return;}D.items=D.items.filter(x=>x.id!==edit);$('del').dataset.sure='';$('del').textContent='Borrar';save();$('ed').hidden=true;renderStock();};
+$('q').oninput=renderStock;
+$('cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderStock();}};
+$('items').onclick=e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.e){openEd(D.items.find(x=>x.id===t.dataset.e));scrollTo({top:$('ed').offsetTop-80,behavior:'smooth'});return;}
+ const id=t.dataset.a||t.dataset.d,i=D.items.find(x=>x.id===id);if(!i)return;
+ i.q=Math.max(0,Math.round((i.q+(t.dataset.a?1:-1))*100)/100);save();renderStock();
+};
+function shopTxt(){return 'Lista de compra Nail Glam\n'+D.items.filter(low).map(i=>'- '+Math.max(1,Math.ceil(i.m*2-i.q))+' '+i.u+' '+i.n+(i.v?' ('+i.v+')':'')).join('\n');}
+$('shop').onclick=e=>{if(e.target.id!=='cpl')return;copy(shopTxt(),'lm');};
+
+function costHour(){return D.costs.reduce((a,c)=>a+num(c[1]),0)/Math.max(1,num(D.hrs));}
+function renderCosts(){
+ $('costs').innerHTML=D.costs.map((c,i)=>'<div class="r"><input data-ci="'+i+'" data-k="0" value="'+esc(c[0])+'" aria-label="Concepto"><input data-ci="'+i+'" data-k="1" type="number" inputmode="decimal" value="'+c[1]+'" aria-label="Euros al mes"><button class="x" data-cx="'+i+'" aria-label="Borrar gasto" style="border:0;background:none;color:var(--mut);width:40px;font-size:20px">×</button></div>').join('');
+ $('hrs').value=D.hrs;$('goal').value=D.goal;$('iva').checked=!!D.iva;
+}
+function calc(s){
+ const h=num(s.t)/60,fix=h*costHour(),cost=num(s.m)+fix,k=D.iva?1.21:1,net=num(s.p)/k,g=net-cost;
+ return{fix,cost,g,gh:h?g/h:0,mg:net?g/net*100:0,rec:(num(s.m)+h*(costHour()+num(D.goal)))*k};
+}
+function resHTML(s){
+ const r=calc(s),col=r.gh>=num(D.goal)?'var(--ok)':r.gh>0?'var(--gold)':'var(--bad)';
+ return '<div class="res"><div><b>'+eur(r.cost)+'</b><span>te cuesta hacerlo</span></div><div><b style="color:'+col+'">'+eur(r.g)+'</b><span>ganas por servicio</span></div><div><b style="color:'+col+'">'+eur(r.gh)+'</b><span>ganas por hora</span></div><div><b>'+Math.round(r.mg)+' %</b><span>margen</span></div></div><div class="meter"><i style="width:'+Math.max(4,Math.min(100,r.mg))+'%;background:'+col+'"></i></div><p class="sug">Para ganar '+eur(num(D.goal))+' por hora deberías cobrar <b>'+eur(Math.ceil(r.rec))+'</b>'+(D.iva?' con IVA':'')+'.'+(D.iva?' Las ganancias ya están calculadas sin el IVA.':'')+'</p>';
+}
+function renderSvcs(){
+ $('ch').textContent=eur(costHour());
+ $('svcs').innerHTML=D.svcs.map(s=>'<div class="svc" data-s="'+s.id+'"><div class="top"><input data-f="n" value="'+esc(s.n)+'" aria-label="Nombre del servicio"><button class="x" data-sx="'+s.id+'" aria-label="Borrar servicio">×</button></div><div class="g3"><label>Precio (€)<input data-f="p" type="number" inputmode="decimal" value="'+s.p+'"></label><label>Minutos<input data-f="t" type="number" inputmode="numeric" value="'+s.t+'"></label><label>Material (€)<input data-f="m" type="number" inputmode="decimal" value="'+s.m+'"></label></div><div class="out">'+resHTML(s)+'</div></div>').join('');
+ kpi();
+}
+function kpi(){const v=D.svcs.filter(s=>num(s.t));$('k2').textContent=v.length?eur(v.reduce((a,s)=>a+calc(s).gh,0)/v.length):'0 €';}
+$('svcs').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const c=e.target.closest('[data-s]'),s=D.svcs.find(x=>x.id===c.dataset.s);s[f]=f==='n'?e.target.value:e.target.value;save();c.querySelector('.out').innerHTML=resHTML(s);kpi();});
+$('svcs').addEventListener('click',e=>{const b=e.target.closest('[data-sx]');if(!b)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿?';return;}D.svcs=D.svcs.filter(x=>x.id!==b.dataset.sx);save();renderSvcs();});
+$('adds').onclick=()=>{D.svcs.push({id:'s'+Date.now(),n:'Nuevo servicio',p:20,t:60,m:2});save();renderSvcs();};
+$('costs').addEventListener('input',e=>{const i=e.target.dataset.ci;if(i===undefined)return;D.costs[i][e.target.dataset.k]=e.target.dataset.k==='1'?e.target.value:e.target.value;save();renderSvcs();});
+$('costs').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(!b)return;D.costs.splice(+b.dataset.cx,1);save();renderCosts();renderSvcs();});
+$('addc').onclick=()=>{D.costs.push(['Otro gasto',0]);save();renderCosts();};
+$('hrs').oninput=()=>{D.hrs=$('hrs').value;save();renderSvcs();};
+$('goal').oninput=()=>{D.goal=$('goal').value;save();renderSvcs();};
+$('iva').onchange=()=>{D.iva=$('iva').checked;save();renderSvcs();};
+
+function copy(t,m){const done=()=>{$(m).textContent='Copiado';setTimeout(()=>{$(m).textContent=''},2000);};try{navigator.clipboard.writeText(t).then(done,()=>{fallback(t);done();});}catch(e){fallback(t);done();}}
+function fallback(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();}
+document.querySelector('details.bk').addEventListener('toggle',()=>{$('bk').value=JSON.stringify(D);});
+$('cp').onclick=()=>{$('bk').value=JSON.stringify(D);copy($('bk').value,'bm');};
+$('rs').onclick=()=>{try{const x=JSON.parse($('bk').value);if(!x.items||!x.svcs)throw 0;D=x;save();renderAll();$('bm').textContent='Restaurado';}catch(e){$('bm').textContent='Ese texto no es una copia válida';}};
+
+function tab(n){[1,2].forEach(i=>{$('t'+i).setAttribute('aria-selected',i===n);$('v'+i).hidden=i!==n;});}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+function renderAll(){renderStock();renderCosts();renderSvcs();}
+renderAll();
+}
+</script>
+</body>
+</html>

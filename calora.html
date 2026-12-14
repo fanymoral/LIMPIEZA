@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1ebe2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
+<title>Calora · Calculadora</title>
+<meta name="claude:search" content="Calculadora para hacer wax melts, velas en vaso y mikados: calcula los gramos de cera y fragancia, el coste por pieza y del lote, y el precio de venta con su ganancia y margen. Guarda recetas y precios de materiales. Estilo elegante en marfil, salvia y cacao. Parecida a una calculadora de costes de velas artesanas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f8f4ee;--ink:#2f2622;--mut:#86786e;--acc:#7d8f6e;--acc2:#e9ece2;--sand:#efe6da;--line:#e7ddd0;--card:#fffdf9;--hd:#efe6da}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1a1816;--ink:#f1e9df;--mut:#ab9e92;--acc:#a7b893;--acc2:#262a22;--sand:#27231f;--line:#37312b;--card:#211e1b;--hd:#24201c}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.res b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+header{position:relative;overflow:hidden}
+header::before,header::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+header::before{width:220px;height:220px;right:-70px;top:-90px;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%)}
+header::after{width:160px;height:160px;left:-60px;bottom:-80px;background:radial-gradient(circle,rgba(255,255,255,.45),transparent 70%)}
+@media (prefers-color-scheme:dark){header::before,header::after{opacity:.12}}
+header .wrap{position:relative;z-index:1}
+.ill{display:block;filter:drop-shadow(0 8px 14px rgba(120,60,90,.12))}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ill{animation:floaty 5s ease-in-out infinite}
+header::before,header::after{background:radial-gradient(circle,rgba(125,143,110,.18),transparent 70%)}
+header .ill{width:150px;margin:0 auto 10px}
+header h1::after{content:"";display:block;width:60px;height:1px;background:var(--acc);margin:12px auto 0}
+h2{display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.card{box-shadow:0 8px 24px rgba(80,60,40,.06)}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--hd);padding:28px 0 26px;text-align:center}
+header h1{margin:0;font-size:clamp(44px,13vw,60px);letter-spacing:.08em;font-weight:500;line-height:1}
+header p{margin:6px 0 0;color:var(--mut);font-style:italic;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px}
+.type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0 0}
+.type button{min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:500;line-height:1.2;padding:6px}
+.type button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header><div class="wrap">
+ <svg class="ill" viewBox="0 0 140 110" aria-hidden="true"><ellipse cx="70" cy="100" rx="56" ry="6" fill="#000" opacity=".06"/><path d="M70 10c7 9 9 15 9 20a9 9 0 0 1-18 0c0-5 3-11 9-20z" fill="#f2b56b"/><path d="M70 20c3 5 4 8 4 10a4 4 0 0 1-8 0c0-2 1-5 4-10z" fill="#fff3d6"/><rect x="69" y="36" width="2" height="8" fill="#2f2622"/><rect x="44" y="44" width="52" height="54" rx="10" fill="#e9ece2" stroke="#7d8f6e" stroke-width="2"/><rect x="44" y="44" width="52" height="12" rx="6" fill="#f8f4ee" stroke="#7d8f6e" stroke-width="2"/><rect x="54" y="66" width="32" height="18" rx="3" fill="#fffdf9"/><path d="M60 75h20" stroke="#7d8f6e" stroke-width="2"/><path d="M18 92c0-5 4-8 8-5 4-3 8 0 8 5-2 4-8 7-8 7s-6-3-8-7z" fill="#e8cfc1"/><path d="M106 92c0-5 4-8 8-5 4-3 8 0 8 5-2 4-8 7-8 7s-6-3-8-7z" fill="#c9d3bd"/></svg>
+ <h1>Calora</h1>
+ <p>calculadora de velas, wax melts y mikados</p>
+</div></header>
+<div class="wrap">
+ <div class="type" id="type"><button data-t="melt" aria-pressed="true">Wax melts</button><button data-t="vela" aria-pressed="false">Vela en vaso</button><button data-t="mik" aria-pressed="false">Mikado</button></div>
+
+<style>
+h2{font-size:26px;margin:26px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 16px 14px}
+.f{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;min-height:56px}
+.f:last-child{border-bottom:0}
+.f span{flex:1}
+.f small{display:block;color:var(--mut);font-size:12.5px}
+.f input{width:108px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 10px;font-size:16px;text-align:right}
+</style>
+ <h2>El lote</h2>
+ <div class="card" id="lot"></div>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.res div{background:var(--sand);border-radius:18px;padding:12px 14px}
+.res div.hl{background:var(--acc);color:#fff}
+.res b{display:block;font-size:30px;line-height:1.05}
+.res span{font-size:12.5px;opacity:.8}
+.mix{display:flex;height:14px;border-radius:99px;overflow:hidden;margin-top:14px}
+.mix i{display:block;height:100%}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.leg em{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.warn{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+ <h2>Resultado</h2>
+ <div class="res" id="res"></div>
+ <div class="mix" id="mix"></div>
+ <div class="leg" id="leg"></div>
+
+ <h2>Precio de venta</h2>
+ <div class="card" id="sell"></div>
+ <div class="res" id="prof"></div>
+
+ <h2>Precios de tus materiales</h2>
+ <div class="card" id="mat"></div>
+ <p class="warn">Los precios de partida son orientativos: pon los de tus proveedores y se quedan guardados.</p>
+
+<style>
+.saves{display:grid;gap:8px;margin-top:8px}
+.sv{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 14px}
+.sv button.ld{flex:1;text-align:left;border:0;background:none;min-height:44px}
+.sv small{color:var(--mut);display:block;font-size:12.5px}
+.x{border:0;background:none;color:var(--mut);width:44px;height:44px;font-size:20px}
+.row{display:flex;gap:8px;margin-top:10px}
+.row input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px;font-size:16px}
+.btn{min-height:48px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:500;padding:0 18px}
+.tips{background:var(--acc2);border-radius:18px;padding:12px 16px;margin:26px 0 40px;font-size:14px}
+.tips ul{margin:6px 0;padding-left:18px}
+</style>
+ <h2>Mis recetas</h2>
+ <div class="row"><input id="rn" placeholder="Vainilla y ámbar, 80 g" aria-label="Nombre de la receta"><button class="btn" id="sv">Guardar</button></div>
+ <div class="saves" id="saves"></div>
+
+ <div class="tips"><b>A tener en cuenta</b><ul>
+  <li>No pases del porcentaje máximo de fragancia que indique tu cera o tu base.</li>
+  <li>En el mikado se cuenta 1 ml de fragancia como 1 g, que es aproximado.</li>
+  <li>Para vender, revisa el etiquetado de seguridad (CLP) que pide la UE para productos con fragancia.</li>
+ </ul></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n;};
+const eur=n=>(Math.round(n*100)/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const g=n=>Math.round(n).toLocaleString('es-ES')+' g';
+const LOT={
+ melt:[['n','Número de piezas','clamshells o tabletas',10],['w','Peso por pieza (g)','cera + fragancia',80],['f','Fragancia (%)','sobre el peso de la cera',8],['col','Colorante del lote (€)','opcional',0.5],['pk','Envase por pieza (€)','clamshell o caja',0.35],['lb','Etiqueta por pieza (€)','',0.1]],
+ vela:[['n','Número de velas','',6],['w','Peso por vela (g)','cera + fragancia',180],['f','Fragancia (%)','sobre el peso de la cera',8],['wk','Mecha por vela (€)','',0.15],['jar','Vaso o lata (€)','',1.2],['col','Colorante del lote (€)','opcional',0.5],['pk','Caja por vela (€)','',0.6],['lb','Etiqueta por vela (€)','',0.1]],
+ mik:[['n','Número de mikados','',6],['w','Capacidad (ml)','',100],['f','Fragancia (%)','sobre el total',20],['bt','Botella por unidad (€)','',1.3],['rd','Varillas por unidad (€)','',0.4],['pk','Caja por unidad (€)','',0.6],['lb','Etiqueta por unidad (€)','',0.1]]
+};
+const MAT=[['wax','Cera (€/kg)','soja, coco o parafina',6],['fr','Fragancia (€ por 100 g)','',8],['base','Base de mikado (€/litro)','',12]];
+let S;try{S=JSON.parse(localStorage.getItem('calora'))}catch(e){}
+if(!S||!S.lot){S={t:'melt',lot:{},mat:{},sell:{},saves:[]};}
+const save=()=>{try{localStorage.setItem('calora',JSON.stringify(S))}catch(e){}};
+const val=(k)=>{const L=S.lot[S.t]||{};return k in L?L[k]:LOT[S.t].find(x=>x[0]===k)[3];};
+const mat=k=>k in S.mat?S.mat[k]:MAT.find(x=>x[0]===k)[3];
+
+function field(id,lab,sub,v,grp){return '<label class="f"><span>'+lab+(sub?'<small>'+sub+'</small>':'')+'</span><input data-g="'+grp+'" data-k="'+id+'" type="number" inputmode="decimal" min="0" step="any" value="'+v+'"></label>';}
+function form(){
+ document.querySelectorAll('#type button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));
+ $('lot').innerHTML=LOT[S.t].map(x=>field(x[0],x[1],x[2],val(x[0]),'lot')).join('');
+ const mats=MAT.filter(m=>S.t==='mik'?m[0]!=='wax':m[0]!=='base');
+ $('mat').innerHTML=mats.map(x=>field(x[0],x[1],x[2],mat(x[0]),'mat')).join('');
+}
+function compute(){
+ const n=Math.max(0,num(val('n'))),w=num(val('w')),f=num(val('f'))/100;
+ let base,fr,mc,unit=0;
+ if(S.t==='mik'){
+  const tot=n*w;fr=tot*f;base=tot-fr;
+  mc=base/1000*num(mat('base'))+fr/100*num(mat('fr'));
+  unit=num(val('bt'))+num(val('rd'))+num(val('pk'))+num(val('lb'));
+ }else{
+  const tot=n*w;base=tot/(1+f);fr=tot-base;
+  mc=base/1000*num(mat('wax'))+fr/100*num(mat('fr'))+num(val('col'));
+  unit=num(val('pk'))+num(val('lb'))+(S.t==='vela'?num(val('wk'))+num(val('jar')):0);
+ }
+ const lote=mc+unit*n,pc=n?lote/n:0;
+ return{n,base,fr,lote,pc,mc,unit};
+}
+function render(){
+ const r=compute(),mik=S.t==='mik';
+ $('res').innerHTML='<div><b>'+(mik?Math.round(r.base)+' ml':g(r.base))+'</b><span>'+(mik?'de base difusora':'de cera')+'</span></div><div><b>'+(mik?Math.round(r.fr)+' ml':g(r.fr))+'</b><span>de fragancia</span></div><div class="hl"><b>'+eur(r.pc)+'</b><span>te cuesta cada pieza</span></div><div><b>'+eur(r.lote)+'</b><span>coste del lote</span></div>';
+ const a=r.mc+0.0001,u=r.unit*r.n;
+ $('mix').innerHTML='<i style="width:'+(r.mc/(a+u)*100)+'%;background:var(--acc)"></i><i style="width:'+(u/(a+u)*100)+'%;background:#c9b8a3"></i>';
+ $('leg').innerHTML='<span><em style="background:var(--acc)"></em>'+(mik?'Base y fragancia':'Cera, fragancia y color')+' '+eur(r.mc)+'</span><span><em style="background:#c9b8a3"></em>'+(mik?'Botella, varillas y envase':S.t==='vela'?'Vaso, mecha y envase':'Envase y etiqueta')+' '+eur(u)+'</span>';
+ const sug=Math.ceil(r.pc*2.5*2)/2;
+ const sp=S.sell[S.t]!==undefined&&S.sell[S.t]!==''?num(S.sell[S.t]):sug;
+ if(!$('sp')){$('sell').innerHTML='<label class="f"><span>Lo vendo a (€)<small id="sg"></small></span><input id="sp" type="number" inputmode="decimal" min="0" step="0.5"></label><label class="f"><span>Comisión y envío por pieza (€)<small>web, Etsy, Wallapop o envío que pagas tú</small></span><input id="fee" type="number" inputmode="decimal" min="0" step="0.1"></label>';$('sp').oninput=e=>{S.sell[S.t]=e.target.value;save();render();};$('fee').oninput=e=>{S.fee=e.target.value;save();render();};$('fee').value=S.fee||0;}
+ if(document.activeElement!==$('sp'))$('sp').value=sp;
+ $('sg').textContent='Sugerido: '+eur(sug)+' (coste × 2,5) · a tiendas: '+eur(Math.ceil(r.pc*2*2)/2);
+ const gp=sp-r.pc-num(S.fee||0),mg=sp?gp/sp*100:0;
+ $('prof').innerHTML='<div class="hl"><b>'+eur(gp)+'</b><span>ganas por pieza</span></div><div><b>'+Math.round(mg)+' %</b><span>margen</span></div><div><b>'+eur(gp*r.n)+'</b><span>ganas con el lote</span></div><div><b>'+(gp>0?Math.ceil(r.lote/sp):'—')+'</b><span>piezas vendidas para cubrir el lote</span></div>';
+ renderSaves();
+}
+const TN={melt:'Wax melts',vela:'Vela',mik:'Mikado'};
+function renderSaves(){
+ $('saves').innerHTML=S.saves.length?S.saves.map((s,i)=>'<div class="sv"><button class="ld" data-l="'+i+'">'+esc(s.name)+'<small>'+TN[s.t]+' · '+eur(s.pc)+' por pieza</small></button><button class="x" data-x="'+i+'" aria-label="Borrar receta">×</button></div>').join(''):'<p class="warn">Aún no has guardado ninguna receta.</p>';
+}
+$('type').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.t=b.dataset.t;save();form();render();};
+document.addEventListener('input',e=>{const gr=e.target.dataset.g;if(!gr)return;if(gr==='lot'){S.lot[S.t]=S.lot[S.t]||{};S.lot[S.t][e.target.dataset.k]=e.target.value;}else S.mat[e.target.dataset.k]=e.target.value;save();render();});
+$('sv').onclick=()=>{const nm=$('rn').value.trim()||TN[S.t]+' '+(S.saves.length+1);S.saves.unshift({name:nm,t:S.t,lot:Object.assign({},S.lot[S.t]||{}),sell:S.sell[S.t],pc:compute().pc});$('rn').value='';save();renderSaves();};
+$('saves').onclick=e=>{const l=e.target.closest('[data-l]'),x=e.target.closest('[data-x]');
+ if(l){const s=S.saves[+l.dataset.l];S.t=s.t;S.lot[s.t]=Object.assign({},s.lot);S.sell[s.t]=s.sell;save();form();render();scrollTo({top:0,behavior:'smooth'});}
+ if(x){if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='¿?';return;}S.saves.splice(+x.dataset.x,1);save();renderSaves();}
+};
+form();render();
+}
+</script>
+</body>
+</html>
