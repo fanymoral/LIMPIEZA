@@ -6,6 +6,10 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffeaf2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#4a2638" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icono-limpieza.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icono-limpieza.png">
+<meta name="apple-mobile-web-app-title" content="Limpieza">
+<meta name="application-name" content="Limpieza">
 <title>Limpieza de hoy</title>
 <meta name="claude:search" content="App de limpieza de la casa que muestra cada día las tareas según el día de la semana y la semana del mes, con casillas, barra de progreso, puntos y racha de días. Incluye temporizador de 10 a 20 minutos, un botón que propone una sola tarea, modo de poca energía, tareas propias y el estado de cada habitación según los días desde la última limpieza. Parecido a Tody, Sweepy o las rutinas FlyLady.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +25,21 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .wrap{max-width:680px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:relative;overflow:hidden}
+header::before,header::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+header::before{width:220px;height:220px;right:-70px;top:-90px;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%)}
+header::after{width:160px;height:160px;left:-60px;bottom:-80px;background:radial-gradient(circle,rgba(255,255,255,.45),transparent 70%)}
+@media (prefers-color-scheme:dark){header::before,header::after{opacity:.12}}
+header .wrap{position:relative;z-index:1}
+.ill{display:block;filter:drop-shadow(0 8px 14px rgba(120,60,90,.12))}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ill{animation:floaty 5s ease-in-out infinite}
+.big{position:relative;padding-right:110px!important;min-height:120px}
+.big .ill{position:absolute;right:-6px;top:-10px;width:112px}
+.tools button,.chip{position:relative}
+ul.chk{background-image:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0))}
+h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:4px}
 </style>
 </head>
 <body>
@@ -51,7 +70,7 @@ header{background:var(--hd);color:var(--hdink);padding:22px 0 28px;border-radius
    <button id="next" aria-label="Día siguiente">›</button>
   </div>
   <div style="text-align:center"><button class="today" id="goto" hidden>Volver a hoy</button></div>
-  <div class="big"><h2 id="btitle"></h2><p id="bsub"></p><div class="bar"><i id="barfill"></i></div><div class="pct" id="pct"></div></div>
+  <div class="big"><svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="50" fill="#fff" opacity=".55"/><rect x="38" y="52" width="40" height="56" rx="12" fill="#f7c6d8"/><rect x="44" y="66" width="28" height="22" rx="6" fill="#fff" opacity=".8"/><path d="M48 52v-8h20v8z" fill="#c9b6f2"/><path d="M50 44h28l6 -10h-34z" fill="#c9b6f2"/><rect x="82" y="30" width="8" height="6" rx="3" fill="#c9b6f2"/><circle cx="98" cy="26" r="4" fill="#9edcca"/><circle cx="106" cy="38" r="3" fill="#9edcca"/><circle cx="100" cy="48" r="2.5" fill="#9edcca"/><path d="M22 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f2a7c2"/><path d="M96 80l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#c9b6f2"/></svg><h2 id="btitle"></h2><p id="bsub"></p><div class="bar"><i id="barfill"></i></div><div class="pct" id="pct"></div></div>
   <div class="stats"><div><b id="streak">0</b><span>días seguidos limpiando algo</span></div><div><b id="points">0</b><span>puntos esta semana</span></div></div>
  </div>
 </header>
