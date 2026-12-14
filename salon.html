@@ -100,7 +100,7 @@ label.f input,label.f select{margin-top:4px;color:var(--ink)}
 .note{font-size:13px;color:var(--mut);margin:10px 0}
 </style>
 <div class="wrap">
- <div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">Stock</button><button role="tab" id="t2" aria-selected="false">Precios</button></div>
+ <div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">Stock</button><button role="tab" id="t3" aria-selected="false">Colores</button><button role="tab" id="t2" aria-selected="false">Precios</button></div>
 
  <section id="v1">
   <div class="bar"><input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto"><button class="btn" id="new">Añadir</button></div>
@@ -143,6 +143,52 @@ label.f input,label.f select{margin-top:4px;color:var(--ink)}
 .costs .r{display:flex;gap:8px;margin-top:8px}
 .costs .r input:first-child{flex:2}.costs .r input:nth-child(2){flex:1}
 </style>
+
+<style>
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.cc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}
+.cc.low{border-color:var(--bad)}
+.cc .t{display:flex;align-items:center;gap:10px;padding-right:22px}
+.cc .cx{position:absolute;top:4px;right:4px;border:0;background:none;color:var(--mut);width:36px;height:36px;font-size:18px}
+.sw{width:38px;height:38px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--line),inset 0 -6px 10px rgba(0,0,0,.12)}
+.cc b{display:block;font-weight:600;font-size:14.5px;line-height:1.2}
+.cc small{color:var(--mut);font-size:12px}
+.cc small em{font-style:normal;color:var(--bad);font-weight:600}
+.cc .qty{justify-content:space-between}
+.use{min-height:44px;border:0;border-radius:14px;background:var(--rose);color:#fff;font-weight:600}
+.rk{display:flex;align-items:center;gap:10px;margin:9px 0}
+.rk .n{width:22px;font-weight:700;color:var(--gold);flex:none;text-align:center}
+.rk .sw{width:28px;height:28px}
+.rk div{flex:1}
+.rk .h{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
+.rk .bar2{height:8px;background:var(--rose2);border-radius:99px;margin-top:4px;overflow:hidden}
+.rk .bar2 i{display:block;height:100%;border-radius:99px}
+.pill{font-size:11.5px;font-weight:700;color:#fff;background:var(--bad);border-radius:99px;padding:1px 8px;margin-left:6px}
+.seg2{display:flex;gap:4px;background:var(--rose2);border-radius:99px;padding:4px;margin-top:8px}
+.seg2 button{flex:1;min-height:38px;border:0;border-radius:99px;background:none;font-weight:500;font-size:13.5px;color:var(--mut)}
+.seg2 button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.undo{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 14px;margin-top:10px;font-size:14px}
+.undo[hidden]{display:none}
+.undo button{margin-left:auto;min-height:38px;border:0;border-radius:10px;background:var(--gold);color:#fff;font-weight:600;padding:0 12px}
+input[type=color]{padding:2px;height:46px}
+</style>
+ <section id="v3" hidden>
+  <h2>Los más pedidos</h2>
+  <div class="seg2" id="per"><button data-p="30" class="on">30 días</button><button data-p="90">3 meses</button><button data-p="0">Siempre</button></div>
+  <div class="panel" style="border-color:var(--line)" id="rank"></div>
+  <div class="undo" id="undo" hidden><span id="undot"></span><button id="undob">Deshacer</button></div>
+  <h2>Tus colores</h2>
+  <p class="note" style="margin-top:0">Cada vez que una clienta elija un color, toca <b>Usado</b>. Así sabrás cuáles se piden más y cuáles conviene comprar.</p>
+  <div class="cl" id="cols"></div>
+  <div class="panel" style="border-color:var(--line)">
+   <h3 style="margin-top:0">Añadir un color</h3>
+   <div class="grid2"><label class="f">Nombre<input id="cn" placeholder="Rojo cereza"></label><label class="f">Color<input id="ch" type="color" value="#c58f8c"></label>
+   <label class="f">Botes que tengo<input id="cq" type="number" inputmode="numeric" min="0" value="1"></label><label class="f">Mínimo<input id="cm2" type="number" inputmode="numeric" min="0" value="1"></label></div>
+   <label class="f">Precio por bote (€, para todos los colores)<input id="cp2" type="number" inputmode="decimal" min="0" step="0.1"></label>
+   <div class="row"><button class="btn" id="cadd">Añadir color</button></div>
+  </div>
+  <p class="note">Los colores de partida son de ejemplo: borra los que no tengas con la × y añade los tuyos.</p>
+ </section>
  <section id="v2" hidden>
   <h2>Tus gastos fijos al mes</h2>
   <div class="svc costs"><div id="costs"></div>
@@ -180,7 +226,7 @@ const eur=n=>(Math.round(n*100)/100).toLocaleString('es-ES',{minimumFractionDigi
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?0:n;};
 const CATS=['Esmaltes y geles','Bases y tops','Preparación','Limas y pulido','Desechables','Herramientas','Pies','Otros'];
 const DEF={items:[
-['Semipermanente (colores)','Esmaltes y geles',24,10,'botes',6.5],['Gel constructor','Esmaltes y geles',2,1,'botes',18],['Acrigel','Esmaltes y geles',2,1,'tubos',16],['Base rubber','Bases y tops',2,1,'botes',9],['Top coat','Bases y tops',2,1,'botes',9],['Primer sin ácido','Preparación',1,1,'botes',7],['Deshidratador','Preparación',1,1,'botes',6],['Cleaner','Preparación',1,1,'litros',8],['Acetona pura','Preparación',1,1,'litros',6],['Aceite de cutícula','Preparación',2,1,'botes',5],['Limas 100/180','Limas y pulido',30,15,'uds',0.4],['Limas 180/240','Limas y pulido',30,15,'uds',0.4],['Bloques pulidores','Limas y pulido',15,10,'uds',0.3],['Palitos de naranjo','Desechables',80,40,'uds',0.03],['Toallitas sin pelusa','Desechables',300,150,'uds',0.01],['Papel de aluminio','Desechables',1,1,'rollos',3],['Guantes de nitrilo','Desechables',1,1,'cajas',7],['Mascarillas','Desechables',30,20,'uds',0.1],['Tips','Herramientas',1,1,'cajas',8],['Fresas de torno','Herramientas',4,2,'uds',4],['Lijas para pies','Pies',20,10,'uds',0.3],['Separadores de dedos','Pies',20,10,'pares',0.15]
+['Gel constructor','Esmaltes y geles',2,1,'botes',18],['Acrigel','Esmaltes y geles',2,1,'tubos',16],['Base rubber','Bases y tops',2,1,'botes',9],['Top coat','Bases y tops',2,1,'botes',9],['Primer sin ácido','Preparación',1,1,'botes',7],['Deshidratador','Preparación',1,1,'botes',6],['Cleaner','Preparación',1,1,'litros',8],['Acetona pura','Preparación',1,1,'litros',6],['Aceite de cutícula','Preparación',2,1,'botes',5],['Limas 100/180','Limas y pulido',30,15,'uds',0.4],['Limas 180/240','Limas y pulido',30,15,'uds',0.4],['Bloques pulidores','Limas y pulido',15,10,'uds',0.3],['Palitos de naranjo','Desechables',80,40,'uds',0.03],['Toallitas sin pelusa','Desechables',300,150,'uds',0.01],['Papel de aluminio','Desechables',1,1,'rollos',3],['Guantes de nitrilo','Desechables',1,1,'cajas',7],['Mascarillas','Desechables',30,20,'uds',0.1],['Fresas de torno','Herramientas',4,2,'uds',4],['Lijas para pies','Pies',20,10,'uds',0.3],['Separadores de dedos','Pies',20,10,'pares',0.15]
 ].map((a,i)=>({id:'i'+i,n:a[0],c:a[1],q:a[2]<=a[3]?a[3]+1:a[2],m:a[3],u:a[4],p:a[5]})),
 svcs:[['Semipermanente',20,60,1.5],['Acrigel',28,90,3.5],['Gel refuerzo',22,75,2.5],['Pies',18,60,1.5]].map((a,i)=>({id:'s'+i,n:a[0],p:a[1],t:a[2],m:a[3]})),
 costs:[['Alquiler',300],['Luz y agua',60],['Cuota de autónomos',230],['Seguro y gestoría',50]],
@@ -188,6 +234,9 @@ hrs:100,goal:12};
 let D;
 try{D=JSON.parse(localStorage.getItem('ng-data'))}catch(e){}
 if(!D||!D.items)D=JSON.parse(JSON.stringify(DEF));
+D.items=D.items.filter(i=>i.n!=='Tips'&&i.n!=='Semipermanente (colores)');
+if(!D.colors)D.colors=[['Rojo clásico','#c8102e'],['Nude','#e3bca5'],['Rosa palo','#e8b4bc'],['Blanco','#f7f5f2'],['Negro','#1d1b1c'],['Burdeos','#6d1a2c'],['Lechoso (francesa)','#f3e7e4'],['Rosa chicle','#f07aa6'],['Glitter dorado','#c9a24d'],['Azul noche','#1f2a52']].map((c,i)=>({id:'c'+i,n:c[0],h:c[1],q:2,m:1,u:[]}));
+if(D.cprice===undefined)D.cprice=6.5;
 const save=()=>{try{localStorage.setItem('ng-data',JSON.stringify(D))}catch(e){}};
 let cat='Todo',edit=null;
 
@@ -200,9 +249,9 @@ function renderStock(){
  $('cats').innerHTML=cs.map(c=>'<button data-c="'+esc(c)+'" class="'+(c===cat?'on':'')+'">'+esc(c)+'</button>').join('');
  const list=D.items.filter(i=>(cat==='Todo'||(cat==='Por reponer'?low(i):i.c===cat))&&(!q||i.n.toLowerCase().includes(q))).sort((a,b)=>(low(b)-low(a))||a.n.localeCompare(b.n));
  $('items').innerHTML=list.length?list.map(i=>'<div class="it'+(low(i)?' low':'')+'"><button class="nm" data-e="'+i.id+'"><b>'+esc(i.n)+(low(i)?'<em>Reponer</em>':'')+'</b><small>'+esc(i.c)+' · mín. '+i.m+' '+esc(i.u)+(i.v?' · '+esc(i.v):'')+exp(i)+'</small></button><div class="qty"><button data-d="'+i.id+'" aria-label="Quitar uno">−</button><span>'+i.q+'</span><button data-a="'+i.id+'" aria-label="Añadir uno">+</button></div></div>').join(''):'<p class="note">No hay productos aquí.</p>';
- const L=D.items.filter(low);
+ const CL=(D.colors||[]).filter(c=>c.q<=c.m),L=D.items.filter(low).concat(CL.map(c=>({n:'Semipermanente '+c.n,q:c.q,m:c.m,u:'botes',p:num(D.cprice)})));
  let tot=0;
- const li=L.map(i=>{const b=Math.max(1,Math.ceil(i.m*2-i.q));tot+=b*i.p;return{t:b+' '+i.u+' · '+i.n,c:b*i.p};});
+ const li=L.map(i=>{const b=Math.max(1,Math.ceil(i.m*2-i.q));tot+=b*i.p;return{t:b+' '+(b===1&&i.u==='botes'?'bote':i.u)+' · '+i.n,c:b*i.p};});
  $('shop').innerHTML=L.length?'<ul>'+li.map(x=>'<li>'+esc(x.t)+(x.c?' <span style="color:var(--mut)">('+eur(x.c)+')</span>':'')+'</li>').join('')+'</ul><div class="tot">Total aproximado: '+eur(tot)+'</div><div class="row"><button class="btn sm" id="cpl">Copiar lista</button><a class="btn sm alt" style="display:inline-flex;align-items:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(shopTxt())+'">Enviar por WhatsApp</a><span class="msg" id="lm"></span></div>':'<p style="margin:4px 0">Todo en orden, no hace falta comprar nada.</p>';
  $('k1').textContent=L.length;
  $('shop').insertAdjacentHTML('beforeend','<p class="note" style="margin-bottom:0">Valor de todo lo que tienes en stock: '+eur(D.items.reduce((a,i)=>a+i.q*i.p,0))+'</p>');
@@ -229,7 +278,7 @@ $('items').onclick=e=>{
  const id=t.dataset.a||t.dataset.d,i=D.items.find(x=>x.id===id);if(!i)return;
  i.q=Math.max(0,Math.round((i.q+(t.dataset.a?1:-1))*100)/100);save();renderStock();
 };
-function shopTxt(){return 'Lista de compra Nail Glam\n'+D.items.filter(low).map(i=>'- '+Math.max(1,Math.ceil(i.m*2-i.q))+' '+i.u+' '+i.n+(i.v?' ('+i.v+')':'')).join('\n');}
+function shopTxt(){return 'Lista de compra Nail Glam\n'+D.items.filter(low).map(i=>'- '+Math.max(1,Math.ceil(i.m*2-i.q))+' '+i.u+' '+i.n+(i.v?' ('+i.v+')':'')).concat((D.colors||[]).filter(c=>c.q<=c.m).map(c=>'- '+Math.max(1,Math.ceil(c.m*2-c.q))+' botes semipermanente '+c.n)).join('\n');}
 $('shop').onclick=e=>{if(e.target.id!=='cpl')return;copy(shopTxt(),'lm');};
 
 function costHour(){return D.costs.reduce((a,c)=>a+num(c[1]),0)/Math.max(1,num(D.hrs));}
@@ -267,9 +316,33 @@ document.querySelector('details.bk').addEventListener('toggle',()=>{$('bk').valu
 $('cp').onclick=()=>{$('bk').value=JSON.stringify(D);copy($('bk').value,'bm');};
 $('rs').onclick=()=>{try{const x=JSON.parse($('bk').value);if(!x.items||!x.svcs)throw 0;D=x;save();renderAll();$('bm').textContent='Restaurado';}catch(e){$('bm').textContent='Ese texto no es una copia válida';}};
 
-function tab(n){[1,2].forEach(i=>{$('t'+i).setAttribute('aria-selected',i===n);$('v'+i).hidden=i!==n;});}
-$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
-function renderAll(){renderStock();renderCosts();renderSvcs();}
+
+let per=30,lastUse=null;
+const usesIn=c=>{if(!per)return c.u.length;const lim=Date.now()-per*864e5;return c.u.filter(t=>t>=lim).length;};
+const usesMonth=c=>{const d=new Date(),k=d.getFullYear()+'-'+d.getMonth();return c.u.filter(t=>{const x=new Date(t);return x.getFullYear()+'-'+x.getMonth()===k;}).length;};
+const clow=c=>c.q<=c.m;
+function hot(c,top){return top.indexOf(c)>-1&&top.indexOf(c)<3&&c.q<=c.m+1&&usesIn(c)>0;}
+function renderColors(){
+ const R=D.colors.slice().sort((a,b)=>usesIn(b)-usesIn(a)||a.n.localeCompare(b.n));
+ const mx=Math.max(1,...R.map(usesIn)),any=R.some(c=>usesIn(c)>0);
+ $('rank').innerHTML=any?R.filter(c=>usesIn(c)>0).slice(0,8).map((c,i)=>'<div class="rk"><span class="n">'+(i+1)+'</span><span class="sw" style="background:'+esc(c.h)+'"></span><div><div class="h"><span>'+esc(c.n)+(clow(c)||hot(c,R)?'<span class="pill">Pedir más</span>':'')+'</span><span>'+usesIn(c)+' '+(usesIn(c)===1?'vez':'veces')+'</span></div><div class="bar2"><i style="width:'+usesIn(c)/mx*100+'%;background:'+esc(c.h)+';box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></i></div></div></div>').join('')+'<p class="note" style="margin-bottom:0">"Pedir más" sale en los colores que se te acaban o en los 3 más usados si te queda poco.</p>':'<p style="margin:0">Todavía no has marcado ningún color como usado. Toca <b>Usado</b> en un color cuando se lo pongas a una clienta.</p>';
+ $('cols').innerHTML=D.colors.slice().sort((a,b)=>usesIn(b)-usesIn(a)||a.n.localeCompare(b.n)).map(c=>'<div class="cc'+(clow(c)?' low':'')+'"><div class="t"><span class="sw" style="background:'+esc(c.h)+'"></span><div style="flex:1"><b>'+esc(c.n)+'</b><small>'+usesMonth(c)+' este mes'+(clow(c)?' · <em>Reponer</em>':'')+'</small></div></div><button class="cx" data-cx="'+c.id+'" aria-label="Borrar color">×</button><div class="qty"><button data-cd="'+c.id+'" aria-label="Quitar un bote">−</button><span>'+c.q+' <small>botes</small></span><button data-ca="'+c.id+'" aria-label="Añadir un bote">+</button></div><button class="use" data-cu="'+c.id+'">Usado</button></div>').join('');
+ $('cp2').value=D.cprice;
+}
+$('per').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;per=+b.dataset.p;document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b));renderColors();};
+$('cols').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ const id=b.dataset.cu||b.dataset.ca||b.dataset.cd||b.dataset.cx,c=D.colors.find(x=>x.id===id);if(!c)return;
+ if(b.dataset.cu){c.u.push(Date.now());lastUse=c.id;$('undot').textContent='Apuntado: '+c.n;$('undo').hidden=false;clearTimeout(window._ut);window._ut=setTimeout(()=>{$('undo').hidden=true;},6000);}
+ if(b.dataset.ca)c.q++;
+ if(b.dataset.cd)c.q=Math.max(0,c.q-1);
+ if(b.dataset.cx){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿?';return;}D.colors=D.colors.filter(x=>x.id!==id);}
+ save();renderColors();renderStock();};
+$('undob').onclick=()=>{const c=D.colors.find(x=>x.id===lastUse);if(c&&c.u.length)c.u.pop();$('undo').hidden=true;save();renderColors();};
+$('cadd').onclick=()=>{const n=$('cn').value.trim();if(!n){$('cn').focus();return;}D.colors.push({id:'c'+Date.now(),n,h:$('ch').value,q:num($('cq').value),m:num($('cm2').value),u:[]});$('cn').value='';save();renderColors();renderStock();};
+$('cp2').oninput=()=>{D.cprice=num($('cp2').value);save();renderStock();};
+function tab(n){[1,2,3].forEach(i=>{$('t'+i).setAttribute('aria-selected',i===n);$('v'+i).hidden=i!==n;});}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
+function renderAll(){renderStock();renderCosts();renderSvcs();renderColors();}
 renderAll();
 }
 </script>
