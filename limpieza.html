@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffeaf2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4a2638" media="(prefers-color-scheme: dark)">
+<title>Limpieza de hoy</title>
+<meta name="claude:search" content="App de limpieza de la casa que muestra cada día las tareas según el día de la semana y la semana del mes, con casillas, barra de progreso, puntos y racha de días. Incluye temporizador de 10 a 20 minutos, un botón que propone una sola tarea, modo de poca energía, tareas propias y el estado de cada habitación según los días desde la última limpieza. Parecido a Tody, Sweepy o las rutinas FlyLady.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffbfd;--ink:#3b2a35;--mut:#8f7a87;--main:#f7c6d8;--btn:#3b2a35;--soft:#fdf0f5;--acc:#f2a7c2;--line:#f8e6ee;--box:#f0c4d4;--card:#fff;--sh:0 6px 22px rgba(217,102,143,.10);--hd:linear-gradient(135deg,#ffeaf2,#f3eeff 60%,#e8f8f3);--hdink:#3b2a35;--hdsub:#d0628c;--hdbar:#fff;--hdfill:#9edcca;--hdline:rgba(59,42,53,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c1419;--ink:#f8edf2;--mut:#bba3ae;--main:#c25581;--btn:#fff;--soft:#2a1d24;--acc:#e48aab;--line:#3a2a33;--box:#8e5f72;--card:#241a20;--sh:none;--hd:linear-gradient(135deg,#4a2638,#352a4d 60%,#1f3b36);--hdink:#fbeef4;--hdsub:#ffb3cf;--hdbar:rgba(255,255,255,.15);--hdfill:#7fcfb9;--hdline:rgba(255,255,255,.18);--hdbox:rgba(255,255,255,.06)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c1419;--ink:#f8edf2;--mut:#bba3ae;--main:#c25581;--btn:#fff;--soft:#2a1d24;--acc:#e48aab;--line:#3a2a33;--box:#8e5f72;--card:#241a20;--sh:none;--hd:linear-gradient(135deg,#4a2638,#352a4d 60%,#1f3b36);--hdink:#fbeef4;--hdsub:#ffb3cf;--hdbar:rgba(255,255,255,.15);--hdfill:#7fcfb9;--hdline:rgba(255,255,255,.18);--hdbox:rgba(255,255,255,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h2,h3,.day,.clock,.stats b,.one{font-family:"Playfair Display",Georgia,serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--hd);color:var(--hdink);padding:22px 0 28px;border-radius:0 0 32px 32px}
+.nav{display:flex;align-items:center;gap:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hdline);background:var(--hdbox,rgba(255,255,255,.4));color:var(--hdink);font-size:20px;flex:none}
+.nav .t{flex:1;text-align:center}
+.day{font-size:clamp(34px,10vw,48px);font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+.date{opacity:.75;font-size:15px;margin-top:2px}
+.today{border:0;background:none;color:var(--hdsub);font-weight:600;min-height:44px;padding:0 8px;font-size:14px}
+.big{margin-top:8px;padding:4px 2px}
+.big h2{margin:0;font-size:28px;font-weight:600;line-height:1.1;font-style:italic;color:var(--hdsub)}
+.big p{margin:4px 0 0;opacity:.75;font-size:14px}
+.bar{height:8px;background:var(--hdbar);border-radius:99px;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--hdfill);border-radius:99px;transition:width .4s}
+.pct{margin-top:8px;font-size:13px;opacity:.85}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.stats div{border:1px solid var(--hdline);background:var(--hdbox,rgba(255,255,255,.4));border-radius:18px;padding:10px 14px}
+.stats b{display:block;font-size:28px;font-weight:600;line-height:1.1}
+.stats span{font-size:12.5px;opacity:.75}
+</style>
+<header>
+ <div class="wrap">
+  <div class="nav">
+   <button id="prev" aria-label="Día anterior">‹</button>
+   <div class="t"><p class="day" id="dname"></p><div class="date" id="dtxt"></div></div>
+   <button id="next" aria-label="Día siguiente">›</button>
+  </div>
+  <div style="text-align:center"><button class="today" id="goto" hidden>Volver a hoy</button></div>
+  <div class="big"><h2 id="btitle"></h2><p id="bsub"></p><div class="bar"><i id="barfill"></i></div><div class="pct" id="pct"></div></div>
+  <div class="stats"><div><b id="streak">0</b><span>días seguidos limpiando algo</span></div><div><b id="points">0</b><span>puntos esta semana</span></div></div>
+ </div>
+</header>
+
+<style>
+.tabs{display:flex;gap:4px;padding:4px;margin:16px 0 6px;position:sticky;top:8px;background:var(--soft);border-radius:99px;z-index:2;box-shadow:0 -12px 0 4px var(--bg)}
+.tabs button{flex:1;min-height:44px;border-radius:99px;border:0;background:none;font-weight:600;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+h3{font-size:22px;font-weight:600;margin:28px 0 6px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tools button,.chip{min-height:50px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:600;padding:8px 10px;box-shadow:var(--sh)}
+.tools .wide{grid-column:1/-1}
+.chip[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--btn,#fff)}
+.panel{background:var(--card);border-radius:22px;padding:18px;margin-top:12px;box-shadow:var(--sh);border:1px solid var(--line)}
+.panel[hidden]{display:none}
+.clock{font-size:60px;font-weight:600;text-align:center;line-height:1;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.row button{min-height:44px;border-radius:99px;border:0;background:var(--main);color:var(--btn,#fff);font-weight:600;padding:0 20px}
+
+.row button.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.one{font-size:22px;font-weight:600;text-align:center;margin:4px 0;line-height:1.25}
+.one small{display:block;font-family:Manrope,system-ui,sans-serif;font-size:13px;color:var(--mut);font-weight:500;margin-top:6px}
+.note{background:var(--soft);border-radius:16px;padding:12px 16px;margin:16px 0;font-size:15px}
+ul.chk{list-style:none;margin:0;padding:4px 14px;background:var(--card);border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line)}
+ul.chk li{border-bottom:1px solid var(--line);display:flex;align-items:center}
+ul.chk li:last-child{border-bottom:0}
+ul.chk label{display:flex;gap:14px;align-items:flex-start;padding:13px 0;min-height:44px;cursor:pointer;flex:1}
+ul.chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1.5px solid var(--box);border-radius:50%;flex:none;margin:1px 0 0;display:grid;place-content:center;background:none;transition:background .2s}
+ul.chk input:checked{background:var(--acc);border-color:var(--acc)}
+ul.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+ul.chk input:checked+span{text-decoration:line-through;text-decoration-color:var(--box);color:var(--mut)}
+.pt{font-size:12px;font-weight:600;color:var(--acc);flex:none;padding-left:8px}
+.del{border:0;background:none;color:var(--mut);width:44px;height:44px;font-size:20px;flex:none}
+.tag{display:inline-block;background:var(--soft);color:var(--acc);font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px;margin-right:6px}
+.add{display:flex;gap:8px;margin-top:16px}
+.add input{flex:1;min-height:50px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.add button{min-height:50px;border-radius:16px;border:0;background:var(--main);color:var(--btn,#fff);font-weight:600;padding:0 18px}
+.rest{text-align:center;padding:20px 10px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:22px}
+.reset{margin:20px 0 40px;border:0;background:none;color:var(--mut);text-decoration:underline;min-height:44px;font-size:14px}
+</style>
+<div class="wrap">
+ <div class="tabs" role="tablist">
+  <button role="tab" id="t-hoy" aria-selected="true">Hoy</button>
+  <button role="tab" id="t-sem" aria-selected="false">Semana</button>
+  <button role="tab" id="t-hab" aria-selected="false">Casa</button>
+ </div>
+ <section id="v-hoy">
+  <div class="tools">
+   <button id="b-timer">Temporizador</button>
+   <button id="b-one">Dame una tarea</button>
+   <button class="chip wide" id="b-energy" aria-pressed="false">Hoy tengo poca energía</button>
+  </div>
+  <div class="panel" id="p-timer" hidden>
+   <div class="clock" id="clock">15:00</div>
+   <div class="row" id="tset"><button data-m="10">10 min</button><button data-m="15">15 min</button><button data-m="20">20 min</button></div>
+   <div class="row" id="trun" hidden><button class="alt" id="tstop">Parar</button></div>
+  </div>
+  <div class="panel" id="p-one" hidden>
+   <div class="one" id="onetxt"></div>
+   <div class="row"><button id="onedone">Hecho</button><button class="alt" id="onenext">Otra</button></div>
+  </div>
+  <div id="list"></div>
+  <div class="add"><input id="newt" placeholder="Añadir una tarea para este día" aria-label="Nueva tarea"><button id="addt">Añadir</button></div>
+  <button class="reset" id="reset">Desmarcar todo este día</button>
+ </section>
+
+<style>
+.wk{display:grid;gap:10px}
+.wk button{display:flex;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 16px;min-height:60px;box-shadow:var(--sh)}
+.wk button.on{border-color:var(--acc)}
+.wk b{width:52px;flex:none;font-size:13px;color:var(--mut);font-weight:600}
+.wk small{display:block;color:var(--mut);font-size:13px}
+.wk .done{margin-left:auto;font-weight:700;color:var(--acc);flex:none}
+.rooms{display:grid;gap:10px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--sh)}
+.room .h{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.room .h span{color:var(--mut);font-weight:500;font-size:14px;text-align:right}
+.meter{height:6px;background:var(--soft);border-radius:99px;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px}
+details{border:1px solid var(--line);border-radius:18px;margin:10px 0;padding:0 16px;background:var(--card);box-shadow:var(--sh)}
+summary{font-weight:600;font-size:17px;min-height:54px;display:flex;align-items:center;cursor:pointer}
+details ol{padding-left:22px;margin:0 0 16px}
+details li{margin:7px 0}
+</style>
+ <section id="v-sem" hidden></section>
+ <section id="v-hab" hidden></section>
+</div>
+
+<script>
+{
+const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DAILY=['Fregar los platos o poner el lavavajillas','Poner una lavadora','5 minutos de repaso en cocina y baño','10 minutos para recoger antes de dormir','Tender, doblar y guardar la ropa seca','Lavar y esterilizar biberones y tetinas','Sacar la basura y el reciclaje'];
+const ROOMS={
+bano:{n:'Baño',s:['Ventila y saca alfombrilla, toallas y papelera','Rocía el producto en váter, lavabo y ducha y déjalo actuar','Quita el polvo de estanterías y muebles','Limpia el espejo con una microfibra húmeda y sécalo','Frota lavabo y grifos, aclara y seca','Frota la ducha o bañera de arriba abajo y aclara','Váter: primero por fuera y después por dentro con la escobilla','Vacía la papelera y pon toallas limpias','Barre y friega, del fondo hacia la puerta']},
+cocina:{n:'Cocina',s:['Recoge la encimera y vacía o carga el lavavajillas','Quita el polvo de la parte alta de los muebles y la campana','Limpia frentes de armarios y tiradores','Desengrasa placa o fuegos y deja actuar','Limpia el frente de horno, nevera y lavavajillas','Repasa encimera y azulejos','Frota fregadero y grifo y sécalos','Saca la basura y limpia el cubo si hace falta','Barre y friega el suelo','Limpia la mesa, las sillas y la trona']},
+suelos:{n:'Suelos de toda la casa',s:['Recoge del suelo juguetes, zapatos y cosas sueltas','Sube las sillas o apártalas','Aspira habitación por habitación, esquinas incluidas','Sacude el felpudo de la entrada','Friega empezando por el fondo de la casa y terminando en la puerta','Ventila mientras se seca']},
+polvo:{n:'Quitar el polvo',s:['Telarañas de las esquinas y techos','Lámparas y parte alta de los armarios','Estanterías y muebles, de arriba abajo','Tele y pantallas con un paño seco','Mesitas, cabeceros y marcos','Mandos del sofá y de la tele','Espejos y cristales de las puertas']},
+camas:{n:'Sábanas y toallas',s:['Ventila los dormitorios','Quita sábanas y fundas de almohada','Pon la ropa de cama a lavar','Recoge la ropa y lo que esté fuera de su sitio','Pon sábanas limpias','Cambia todas las toallas de la casa','Paños de cocina y baberos a lavar']},
+bebe:{n:'Zona del bebé',s:['Lava con agua y jabón neutro los juguetes que se mete en la boca','Limpia el cambiador y su funda','Polvo de la cuna y sus muebles, solo con paño húmedo','Repón pañales, toallitas y cremas','Aparta la ropa que ya no le vale','Aspira y friega su zona','Lava su ropa, baberos y mantitas con detergente suave']}
+};
+const BASE={1:'bano',2:'cocina',3:'suelos',4:'polvo',5:'camas',6:'bebe'};
+const EXTRA={
+'1-2':['Juntas: bicarbonato con agua oxigenada y cepillo viejo','Cal de grifos: trapo con vinagre 30 minutos'],
+'1-4':['Mampara y espejos a fondo con agua y vinagre','Alcachofa de la ducha en remojo con vinagre'],
+'2-1':['Nevera: sacar todo, tirar lo caducado y limpiar con agua y bicarbonato'],
+'2-2':['Filtros de la campana en agua muy caliente con desengrasante'],
+'2-3':['Microondas: bol de agua con limón 3–5 minutos y limpiar con el vapor'],
+'3-3':['Mover el sofá y aspirar debajo de sofás y camas'],
+'4-1':['Interruptores, pomos y mandos con una bayeta'],
+'4-3':['Rodapiés y puertas'],
+'2-4':['Filtro del lavavajillas y gomas de la puerta'],
+'3-1':['Vaciar la aspiradora, limpiar su filtro y lavar la mopa'],
+'4-4':['Radiadores, rejillas y enchufes'],
+'5-2':['Lavadora: goma, cajetín y un lavado en vacío a 60 °C'],
+'5-4':['Lavar por dentro los cubos de basura y reciclaje'],
+'6-2':['Carrito y silla del coche del bebé']
+};
+const TRI=['Horno (pasta de bicarbonato toda la noche) y nevera a fondo','Cristales de las ventanas','Lámparas y techos'];
+const SEMI='Este mes toca: dar la vuelta al colchón y aspirarlo, lavar almohadas, cortinas y edredones, descongelar el congelador y ordenar armarios.';
+const FREQ={bano:7,cocina:7,suelos:7,polvo:7,camas:7,bebe:7};
+const ROOMSTEPS=[
+['Baño',ROOMS.bano.s.concat(['Semana 2: juntas y cal','Semana 4: mampara, espejos y alcachofa'])],
+['Cocina',ROOMS.cocina.s.concat(['Semana 1: nevera por dentro','Semana 2: filtros de la campana','Semana 3: microondas','Semana 4: filtro del lavavajillas','Cada 3 meses: horno'])],
+['Dormitorios',['Ventila y quita las sábanas','Recoge la ropa','Polvo de arriba abajo: lámpara, armarios, mesitas y cabecero','Interruptores y pomos','Pon sábanas limpias','Aspira, también debajo de la cama, y friega','Dos veces al año: colchón y armario']],
+['Salón',['Recoge juguetes, mantas y cojines','Telarañas y polvo de las lámparas','Estanterías, tele (paño seco) y muebles','Mandos, interruptores y pomos','Aspira el sofá y sacude los cojines','Aspira y friega','Semana 3: debajo del sofá, rodapiés y puertas']],
+['Zona del bebé',ROOMS.bebe.s.concat(['Semana 2: carrito y silla del coche'])],
+['Lavadero y electrodomésticos',['Semana 2: lavadora (goma, cajetín y lavado en vacío a 60 °C)','Semana 4: filtro del lavavajillas','Semana 1 (miércoles): vaciar la aspiradora y lavar la mopa','Semana 4 (viernes): lavar los cubos de basura','Dos veces al año: descongelar el congelador','Una vez al año (abril): persianas y marcos de las ventanas']],
+['Entrada y pasillo',['Ordena zapatos, abrigos y bolsos','Limpia la puerta, el pomo y los interruptores','Sacude el felpudo','Aspira y friega']],
+['Seguridad con el bebé',['Nunca mezcles lejía con amoniaco, vinagre ni otros productos','Ventila y mantén al bebé fuera de la habitación con productos fuertes','Productos guardados en alto o con cierre','Cuna, cambiador y juguetes: solo agua y jabón neutro','Ni cubos de agua ni sprays a su alcance']]
+];
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,a[2],12);};
+const week=d=>Math.min(4,Math.ceil(d.getDate()/7));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem={};
+const get=(k,def)=>{try{const v=localStorage.getItem('limp:'+k);return v?JSON.parse(v):(mem[k]||def)}catch(e){return mem[k]||def}};
+const set=(k,v)=>{mem[k]=v;try{localStorage.setItem('limp:'+k,JSON.stringify(v))}catch(e){}};
+const heavy=t=>/friega|frota|aspira|mover|horno|nevera|cristales|lámparas|juntas|mampara/i.test(t)?2:1;
+const now=new Date();now.setHours(12,0,0,0);
+let cur=new Date(now),oneId=null,ctx=null,tIv=null,tEnd=0;
+
+function plan(d){
+ const wd=d.getDay(),w=week(d),m=d.getMonth(),k=key(d);
+ const items=DAILY.map((t,i)=>({id:'d'+i,t,g:'Rutina diaria',p:1}));
+ let title='Día de descanso',sub='Solo la rutina mínima. Hoy toca descansar.';
+ if(BASE[wd]){
+  const r=ROOMS[BASE[wd]];title=r.n;sub='Semana '+w+' del mes';
+  r.s.forEach((t,i)=>items.push({id:'b'+i,t,g:r.n,p:heavy(t)}));
+  (EXTRA[wd+'-'+w]||[]).forEach((t,i)=>items.push({id:'e'+i,t,g:r.n,x:'Extra',p:2}));
+  if(wd===6&&w===4)items.push({id:'q',t:TRI[m%3],g:r.n,x:'Cada 3 meses',p:3});
+  if(wd===6&&w===4&&m===3)items.push({id:'y',t:'Persianas y marcos de las ventanas',g:r.n,x:'Una vez al año',p:3});
+ }
+ get('custom:'+k,[]).forEach((t,i)=>items.push({id:'c'+i,t,g:'Mis tareas',p:1,c:1}));
+ return{items,title,sub,semi:(m===2||m===8)};
+}
+const score=d=>{const st=get(key(d),{});return plan(d).items.reduce((a,i)=>a+(st[i.id]?i.p:0),0);};
+const any=d=>Object.keys(get(key(d),{})).length>0;
+
+function stats(){
+ let s=0,d=new Date(now);
+ if(!any(d))d.setDate(d.getDate()-1);
+ while(any(d)&&s<999){s++;d.setDate(d.getDate()-1);}
+ $('streak').textContent=s;
+ const st=new Date(cur);st.setDate(cur.getDate()-((cur.getDay()+6)%7));
+ let p=0;for(let i=0;i<7;i++){const x=new Date(st);x.setDate(st.getDate()+i);p+=score(x);}
+ $('points').textContent=p;
+}
+
+function renderHoy(){
+ const p=plan(cur),k=key(cur),st=get(k,{}),low=get('energy:'+k,false);
+ $('dname').textContent=DN[cur.getDay()];
+ $('dtxt').textContent=cur.getDate()+' de '+MN[cur.getMonth()];
+ $('goto').hidden=k===key(now);
+ $('btitle').textContent=p.title;$('bsub').textContent=p.sub;
+ const done=p.items.filter(i=>st[i.id]).length,pc=Math.round(done/p.items.length*100);
+ $('barfill').style.width=pc+'%';
+ $('pct').textContent=done+' de '+p.items.length+' hechas'+(pc===100?' · ¡Todo listo!':'');
+ $('b-energy').setAttribute('aria-pressed',low);
+ const shown=p.items.filter(i=>!low||i.p===1||st[i.id]);
+ const groups=[...new Set(shown.map(i=>i.g))];
+ let h=p.semi&&cur.getDay()===6&&week(cur)===4?'<div class="note">'+SEMI+'</div>':'';
+ if(low)h+='<div class="note">Modo poca energía: solo ves las tareas ligeras. Lo demás puede esperar.</div>';
+ if(!BASE[cur.getDay()])h+='<div class="rest">Hoy no hay tarea grande. Descansa.</div>';
+ h+=groups.map(g=>'<h3>'+esc(g)+'</h3><ul class="chk">'+shown.filter(i=>i.g===g).map(i=>'<li><label><input type="checkbox" data-id="'+i.id+'"'+(st[i.id]?' checked':'')+'><span>'+(i.x?'<span class="tag">'+i.x+'</span>':'')+esc(i.t)+'</span></label><span class="pt">+'+i.p+'</span>'+(i.c?'<button class="del" data-del="'+i.id.slice(1)+'" aria-label="Borrar tarea">×</button>':'')+'</li>').join('')+'</ul>').join('');
+ $('list').innerHTML=h;
+}
+function renderSem(){
+ const start=new Date(cur);start.setDate(cur.getDate()-((cur.getDay()+6)%7));
+ let h='<h3>Semana del '+start.getDate()+' de '+MN[start.getMonth()]+'</h3><div class="wk">';
+ for(let i=0;i<7;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);
+  const p=plan(d),st=get(key(d),{}),dn=p.items.filter(x=>st[x.id]).length;
+  const ex=p.items.filter(x=>x.x).map(x=>x.t).join(' · ');
+  h+='<button data-d="'+key(d)+'" class="'+(key(d)===key(cur)?'on':'')+'"><b>'+DN[d.getDay()].slice(0,3)+' '+d.getDate()+'</b><span>'+esc(p.title)+(ex?'<small>+ '+esc(ex)+'</small>':'')+'</span><span class="done">'+(dn?Math.round(dn/p.items.length*100)+'%':'')+'</span></button>';
+ }
+ $('v-sem').innerHTML=h+'</div><p style="color:var(--mut)">Toca un día para ver sus tareas.</p>';
+}
+function lastDone(){
+ const last={},keys=new Set(Object.keys(mem).filter(k=>/^\d{4}-/.test(k)));
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^limp:\d{4}-\d\d-\d\d$/.test(k))keys.add(k.slice(5));}}catch(e){}
+ keys.forEach(k=>{const d=parse(k),r=BASE[d.getDay()];if(!r||d>now)return;const st=get(k,{}),n=ROOMS[r].s.length;let c=0;for(let i=0;i<n;i++)if(st['b'+i])c++;if(c/n>=.7&&(!last[r]||last[r]<d))last[r]=d;});
+ return last;
+}
+function renderHab(){
+ const last=lastDone();
+ let h='<h3>Cómo está la casa</h3><div class="rooms">'+Object.keys(ROOMS).map(r=>{
+  const d=last[r],days=d?Math.round((now-d)/864e5):null,f=FREQ[r];
+  const lvl=days===null?1:Math.min(1,days/(f*2));
+  const col=lvl<.5?'#7fcfb9':lvl<.8?'#f5c36b':'#ef7f9e';
+  const txt=days===null?'Sin registrar':days===0?'Hoy':days===1?'Ayer':'Hace '+days+' días';
+  return '<div class="room"><div class="h">'+ROOMS[r].n+'<span>'+txt+'</span></div><div class="meter"><i style="width:'+Math.max(8,Math.round(lvl*100))+'%;background:'+col+'"></i></div></div>';
+ }).join('')+'</div><p style="color:var(--mut);font-size:14px">La barra crece según los días que pasan desde la última vez que hiciste la tarea grande de esa zona (al menos el 70% de los pasos).</p>';
+ h+='<h3>Paso a paso por habitación</h3>'+ROOMSTEPS.map(r=>'<details><summary>'+esc(r[0])+'</summary><ol>'+r[1].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></details>').join('')+'<div class="note">Regla de oro: de arriba abajo y de seco a mojado.</div>';
+ $('v-hab').innerHTML=h;
+}
+function render(){renderHoy();renderSem();renderHab();stats();if(!$('p-one').hidden)pickOne(false);}
+function tab(n){['hoy','sem','hab'].forEach(x=>{$('t-'+x).setAttribute('aria-selected',x===n);$('v-'+x).hidden=x!==n;});}
+function toggle(id,on){const k=key(cur),st=get(k,{});if(on)st[id]=1;else delete st[id];set(k,st);render();}
+
+function pickOne(next){
+ const k=key(cur),st=get(k,{}),low=get('energy:'+k,false);
+ let pool=plan(cur).items.filter(i=>!st[i.id]&&(!low||i.p===1));
+ if(next&&pool.length>1)pool=pool.filter(i=>i.id!==oneId);
+ if(!pool.length){oneId=null;$('onetxt').innerHTML='¡No queda nada pendiente!<small>Buen trabajo</small>';$('onedone').hidden=true;$('onenext').hidden=true;return;}
+ const cur1=pool.find(i=>i.id===oneId);
+ const it=(!next&&cur1)||pool[next?Math.floor(Math.random()*pool.length):0];
+ oneId=it.id;$('onedone').hidden=false;$('onenext').hidden=false;
+ $('onetxt').innerHTML=esc(it.t)+'<small>'+esc(it.g)+' · +'+it.p+' puntos</small>';
+}
+
+function beep(){
+ try{if(ctx){[0,.4,.8].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.connect(g);g.connect(ctx.destination);g.gain.value=.2;o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.25);});}}catch(e){}
+ try{if(navigator.vibrate)navigator.vibrate([300,150,300]);}catch(e){}
+}
+function tick(){
+ const s=Math.max(0,Math.round((tEnd-Date.now())/1000));
+ $('clock').textContent=Math.floor(s/60)+':'+pad(s%60);
+ if(s<=0){clearInterval(tIv);tIv=null;beep();$('clock').textContent='¡Tiempo!';$('tset').hidden=false;$('trun').hidden=true;}
+}
+
+$('t-hoy').onclick=()=>tab('hoy');$('t-sem').onclick=()=>tab('sem');$('t-hab').onclick=()=>tab('hab');
+$('prev').onclick=()=>{cur.setDate(cur.getDate()-1);oneId=null;render();};
+$('next').onclick=()=>{cur.setDate(cur.getDate()+1);oneId=null;render();};
+$('goto').onclick=()=>{cur=new Date(now);oneId=null;render();};
+$('list').addEventListener('change',e=>{const id=e.target.dataset.id;if(id)toggle(id,e.target.checked);});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const k=key(cur),c=get('custom:'+k,[]),i=+b.dataset.del,st=get(k,{});c.splice(i,1);const ns={};Object.keys(st).forEach(x=>{if(x[0]!=='c')ns[x]=1;else{const n=+x.slice(1);if(n<i)ns[x]=1;else if(n>i)ns['c'+(n-1)]=1;}});set(k,ns);set('custom:'+k,c);render();});
+function addTask(){const v=$('newt').value.trim();if(!v)return;const k=key(cur),c=get('custom:'+k,[]);c.push(v);set('custom:'+k,c);$('newt').value='';render();}
+$('addt').onclick=addTask;$('newt').addEventListener('keydown',e=>{if(e.key==='Enter')addTask();});
+$('reset').onclick=()=>{set(key(cur),{});render();};
+$('b-energy').onclick=()=>{const k='energy:'+key(cur);set(k,!get(k,false));render();};
+$('b-timer').onclick=()=>{$('p-timer').hidden=!$('p-timer').hidden;};
+$('b-one').onclick=()=>{const p=$('p-one');p.hidden=!p.hidden;if(!p.hidden)pickOne(false);};
+$('onenext').onclick=()=>pickOne(true);
+$('onedone').onclick=()=>{if(oneId){const id=oneId;oneId=null;toggle(id,true);pickOne(false);}};
+$('tset').addEventListener('click',e=>{const m=+e.target.dataset.m;if(!m)return;try{const A=window.AudioContext||window.webkitAudioContext;if(A&&!ctx)ctx=new A();if(ctx&&ctx.resume)ctx.resume();}catch(er){}tEnd=Date.now()+m*60000;clearInterval(tIv);tIv=setInterval(tick,1000);tick();$('tset').hidden=true;$('trun').hidden=false;});
+$('tstop').onclick=()=>{clearInterval(tIv);tIv=null;$('clock').textContent='15:00';$('tset').hidden=false;$('trun').hidden=true;};
+$('v-sem').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;cur=parse(b.dataset.d);oneId=null;render();tab('hoy');scrollTo(0,0);});
+render();
+}
+</script>
+</body>
+</html>
