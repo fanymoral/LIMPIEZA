@@ -77,9 +77,24 @@ h2{font-size:24px;margin:22px 0 8px}
 .meal span{width:52px;font-size:13px;color:var(--mut);flex:none}
 .meal select{flex:1;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:0 10px;font-size:16px}
 .note{font-size:13px;color:var(--mut);margin:12px 0}
+.cnts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.cnts div{background:var(--soft);border-radius:14px;padding:8px 10px;font-size:13px}
+.cnts b{display:block;font-size:18px}
+.lg{display:flex;gap:4px}
+.lg button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-weight:700}
+.lg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+details.rd{margin:4px 0 0 62px;font-size:13.5px}
+details.rd summary{color:var(--hdsub);font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+details.rd ol{margin:4px 0 6px;padding-left:18px}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 </style>
  <section id="v1">
-  <div class="row"><button class="btn" id="rand">Rellenar huecos al azar</button><button class="btn alt" id="clear">Vaciar semana</button></div>
+  <div class="grp" style="padding:12px 14px">
+   <h3 style="margin:0 0 4px">Esta semana</h3>
+   <div class="cnts" id="cnts"></div>
+   <div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap"><span style="font-size:13.5px;color:var(--mut)">Legumbres por semana:</span><div class="lg" id="lg"></div></div>
+  </div>
+  <div class="row"><button class="btn" id="healthy">Semana saludable</button><button class="btn alt" id="rand">Rellenar huecos</button><button class="btn alt" id="clear">Vaciar</button></div>
   <div class="days" id="days"></div>
   <p class="note">Revisa siempre que pongan "sin gluten" los productos envasados: caldos, embutidos, especias, salsas y tomate frito.</p>
  </section>
@@ -129,6 +144,8 @@ ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
    <h3 style="margin:0">Añadir un plato tuyo</h3>
    <input id="dn" placeholder="Nombre: Pollo al curry con arroz" aria-label="Nombre del plato">
    <input id="di" placeholder="Ingredientes separados por comas: pollo, arroz, curry" aria-label="Ingredientes">
+   <select id="dt" aria-label="Tipo de plato" style="width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 12px;font-size:16px;margin-top:8px"><option value="C">Carne</option><option value="P">Pescado</option><option value="L">Legumbre</option><option value="H">Huevo</option><option value="V">Verdura u otros</option></select>
+   <input id="ds" placeholder="Pasos separados por punto: Dora el pollo. Añade el arroz." aria-label="Pasos de la receta">
    <div class="row"><button class="btn" id="db">Guardar plato</button></div>
   </div>
   <div id="dishes"></div>
@@ -177,6 +194,9 @@ ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
    <li>Frutos secos enteros, uvas o tomates cherry enteros ni trozos de fruta cruda dura: riesgo de atragantamiento.</li>
    <li>Pez espada, emperador, tiburón, atún rojo ni lucio: evítalos también en los años siguientes, por el mercurio.</li>
   </ul></div>
+  <h2>Ideas de purés</h2>
+  <p class="note" style="margin-top:0">Primero los que puede tomar con lo que ya ha probado y le gusta. Siempre sin sal ni azúcar, y con el agua de cocción para ajustar la textura.</p>
+  <div id="pur"></div>
   <h2>Lo que va probando</h2>
   <p class="note" style="margin-top:0" id="bcount"></p>
   <div class="legend"><span><b>✓</b> le gusta</span><span><b>✗</b> no le gusta</span><span><b>!</b> le sentó mal</span></div>
@@ -191,32 +211,7 @@ ul.chk input:checked+span{text-decoration:line-through;color:var(--mut)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
-const DISHES=[
-['Lentejas con verduras','lentejas, zanahoria, patatas, cebolla, pimiento, chorizo sin gluten'],
-['Garbanzos con espinacas y huevo','garbanzos cocidos, espinacas, ajo, pimentón, huevos'],
-['Arroz con pollo','arroz, muslos de pollo, pimiento, tomate triturado, guisantes'],
-['Tortilla de patatas y ensalada','patatas, huevos, cebolla, lechuga, tomate'],
-['Merluza al horno con patatas','merluza, patatas, cebolla, limón'],
-['Pollo al limón con arroz','pechugas de pollo, limón, ajo, arroz'],
-['Crema de calabacín y tortilla francesa','calabacín, puerro, patatas, quesitos sin gluten, huevos'],
-['Salmón con verduras al horno','salmón, calabacín, berenjena, pimiento'],
-['Paella mixta','arroz, muslos de pollo, gambas, calamar, judías verdes, tomate triturado'],
-['Pisto con huevo','calabacín, pimiento, cebolla, tomate triturado, huevos'],
-['Albóndigas en salsa con arroz','carne picada, huevos, pan rallado sin gluten, cebolla, tomate triturado, arroz'],
-['Lomo con pimientos y patatas','lomo de cerdo, pimiento, patatas'],
-['Sopa de pollo con arroz','carcasa de pollo, zanahoria, puerro, arroz'],
-['Ensalada de quinoa con atún','quinoa, tomate, pepino, aguacate, atún en lata'],
-['Hamburguesas caseras con ensalada','carne picada, lechuga, tomate, pan de hamburguesa sin gluten'],
-['Patatas a la riojana','patatas, chorizo sin gluten, pimiento, cebolla'],
-['Revuelto de champiñones y gambas','champiñones, gambas, huevos'],
-['Pizza casera sin gluten','base de pizza sin gluten, tomate triturado, mozzarella, jamón cocido sin gluten'],
-['Pasta sin gluten con tomate y atún','pasta sin gluten, tomate triturado, atún en lata'],
-['Crema de calabaza','calabaza, zanahoria, cebolla, patatas'],
-['Dorada a la plancha con ensalada','dorada, lechuga, tomate, limón'],
-['Puré de verduras y pechuga a la plancha','pechugas de pollo, judías verdes, zanahoria, patatas'],
-['Fajitas de pollo con tortillas de maíz','tortillas 100 % maíz, pechugas de pollo, pimiento, cebolla'],
-['Huevos rotos con jamón','patatas, huevos, jamón serrano']
-].map((d,i)=>({id:'p'+i,n:d[0],ing:d[1].split(',').map(s=>s.trim())}));
+const DISHES=[["Lentejas con verduras", "lentejas, zanahoria, patatas, cebolla, pimiento, chorizo sin gluten", "L", "", ["Sofríe la cebolla y el pimiento picados con un chorrito de aceite.", "Añade las lentejas, la zanahoria y la patata en trozos y el chorizo en rodajas.", "Cubre con agua y cuece a fuego lento unos 40 minutos, hasta que estén tiernas."]], ["Garbanzos con espinacas y huevo", "garbanzos cocidos, espinacas, ajo, pimentón, huevos", "L", "", ["Cuece los huevos 10 minutos.", "Dora el ajo laminado, añade las espinacas y deja que se reduzcan.", "Echa el pimentón, los garbanzos escurridos y un poco de agua, y cuece 10 minutos.", "Sirve con el huevo cocido troceado por encima."]], ["Arroz con pollo", "arroz, muslos de pollo, pimiento, tomate triturado, guisantes", "C", "", ["Dora el pollo troceado y resérvalo.", "Sofríe el pimiento y el tomate en el mismo aceite.", "Añade el arroz, el pollo, los guisantes y el doble de agua que de arroz.", "Cuece 18 minutos y deja reposar 5."]], ["Tortilla de patatas y ensalada", "patatas, huevos, cebolla, lechuga, tomate", "H", "", ["Pocha la patata y la cebolla en láminas a fuego medio hasta que estén tiernas.", "Escúrrelas y mézclalas con los huevos batidos.", "Cuaja la tortilla por los dos lados.", "Acompaña con ensalada de lechuga y tomate."]], ["Merluza al horno con patatas", "merluza, patatas, cebolla, limón", "P", "", ["Hornea la patata y la cebolla en rodajas a 200 °C unos 20 minutos.", "Pon la merluza encima con unas gotas de limón.", "Hornea 10-12 minutos más."]], ["Pollo al limón con arroz", "pechugas de pollo, limón, ajo, arroz", "C", "", ["Cuece el arroz.", "Dora la pechuga en tiras con el ajo picado.", "Añade el zumo de limón y deja reducir 2 minutos.", "Sirve con el arroz."]], ["Crema de calabacín y tortilla francesa", "calabacín, puerro, patatas, quesitos sin gluten, huevos", "H", "", ["Pocha el puerro, añade el calabacín y la patata en trozos y cubre de agua.", "Cuece 20 minutos, añade los quesitos y tritura.", "Haz una tortilla francesa para acompañar."]], ["Salmón con verduras al horno", "salmón, calabacín, berenjena, pimiento", "P", "A", ["Corta las verduras en trozos y hornéalas a 200 °C unos 15 minutos.", "Añade el salmón y hornea 12 minutos más."]], ["Paella mixta", "arroz, muslos de pollo, gambas, calamar, judías verdes, tomate triturado", "P", "", ["Dora el pollo, el calamar y las judías en la paellera.", "Añade el tomate y sofríe 5 minutos.", "Echa el arroz y el agua o caldo sin gluten, dos veces y media el volumen del arroz.", "A los 10 minutos pon las gambas y cuece 8 minutos más. Reposa 5."]], ["Pisto con huevo", "calabacín, pimiento, cebolla, tomate triturado, huevos", "H", "", ["Pocha la cebolla y el pimiento, añade el calabacín en dados.", "Echa el tomate y cocina 20 minutos a fuego lento.", "Haz huecos, casca los huevos y tapa hasta que cuajen."]], ["Albóndigas en salsa con arroz", "carne picada, huevos, pan rallado sin gluten, cebolla, tomate triturado, arroz", "C", "", ["Mezcla la carne con huevo y pan rallado sin gluten, y forma bolitas.", "Dóralas y resérvalas.", "Sofríe la cebolla, añade el tomate y las albóndigas, y cuece 20 minutos.", "Sirve con arroz blanco."]], ["Lomo con pimientos y patatas", "lomo de cerdo, pimiento, patatas", "C", "", ["Asa la patata y el pimiento en el horno o en la sartén.", "Haz el lomo a la plancha.", "Sirve todo junto."]], ["Sopa de pollo con arroz", "carcasa de pollo, zanahoria, puerro, arroz", "C", "", ["Cuece la carcasa con la zanahoria y el puerro 1 hora en agua.", "Cuela el caldo y desmiga el pollo.", "Cuece el arroz en el caldo 15 minutos y añade el pollo."]], ["Ensalada de quinoa con atún", "quinoa, tomate, pepino, aguacate, atún en lata", "P", "A", ["Lava la quinoa y cuécela 12 minutos. Enfríala.", "Mezcla con tomate, pepino y aguacate en dados y el atún.", "Aliña con aceite de oliva y sal."]], ["Hamburguesas caseras con ensalada", "carne picada, lechuga, tomate, pan de hamburguesa sin gluten", "C", "", ["Forma las hamburguesas con la carne y un poco de sal.", "Hazlas a la plancha 3-4 minutos por lado.", "Sirve en pan sin gluten o con ensalada."]], ["Patatas a la riojana", "patatas, chorizo sin gluten, pimiento, cebolla", "C", "", ["Sofríe la cebolla y el pimiento, añade el chorizo.", "Echa las patatas \"chascadas\" y pimentón.", "Cubre de agua y cuece 25 minutos."]], ["Revuelto de champiñones y gambas", "champiñones, gambas, huevos", "H", "", ["Saltea los champiñones laminados.", "Añade las gambas peladas 2 minutos.", "Echa los huevos batidos y remueve hasta que cuajen."]], ["Pizza casera sin gluten", "base de pizza sin gluten, tomate triturado, mozzarella, jamón cocido sin gluten", "V", "", ["Extiende el tomate sobre la base.", "Pon la mozzarella y el jamón.", "Hornea según indique la base, unos 12 minutos a 220 °C."]], ["Pasta sin gluten con tomate y atún", "pasta sin gluten, tomate triturado, atún en lata", "P", "A", ["Cuece la pasta el tiempo que indique el paquete.", "Calienta el tomate con el atún escurrido.", "Mezcla con la pasta."]], ["Crema de calabaza", "calabaza, zanahoria, cebolla, patatas", "V", "", ["Pocha la cebolla, añade el resto en trozos y cubre de agua.", "Cuece 20 minutos y tritura."]], ["Dorada a la plancha con ensalada", "dorada, lechuga, tomate, limón", "P", "", ["Haz la dorada abierta a la plancha, primero por la piel, unos 8 minutos.", "Acompaña con ensalada y limón."]], ["Puré de verduras y pechuga a la plancha", "pechugas de pollo, judías verdes, zanahoria, patatas", "C", "", ["Cuece las verduras 20 minutos y tritúralas.", "Haz la pechuga a la plancha."]], ["Fajitas de pollo con tortillas de maíz", "tortillas 100 % maíz, pechugas de pollo, pimiento, cebolla", "C", "", ["Saltea el pollo en tiras con el pimiento y la cebolla.", "Calienta las tortillas de maíz en la sartén.", "Rellena y enrolla."]], ["Huevos rotos con jamón", "patatas, huevos, jamón serrano", "H", "", ["Fríe o asa las patatas en bastones.", "Fríe los huevos y ponlos encima.", "Añade el jamón y rompe los huevos."]], ["Ensalada de garbanzos", "garbanzos cocidos, tomate, pepino, pimiento, atún en lata", "L", "", ["Enjuaga bien los garbanzos de bote.", "Mézclalos con tomate, pepino y pimiento picados y el atún.", "Aliña con aceite de oliva, vinagre y sal."]], ["Hummus con crudités y tortitas de maíz", "garbanzos cocidos, tahini, limón, ajo, zanahoria, pepino, tortitas de maíz sin gluten", "L", "", ["Tritura los garbanzos con 1 cucharada de tahini, zumo de limón, medio ajo, aceite y un poco de agua.", "Corta zanahoria y pepino en palitos.", "Mójalos en el hummus y acompaña con tortitas de maíz."]], ["Crema de lentejas rojas", "lentejas rojas, zanahoria, cebolla, calabaza, comino", "L", "", ["Sofríe la cebolla, añade zanahoria y calabaza en trozos.", "Echa las lentejas rojas (no necesitan remojo), una pizca de comino y agua.", "Cuece 15-20 minutos y tritura."]], ["Pasta de lentejas con tomate y verduras", "pasta de lentejas sin gluten, tomate triturado, calabacín, cebolla", "L", "", ["Cuece la pasta de lentejas el tiempo del paquete (suele ser poco).", "Sofríe la cebolla y el calabacín y añade el tomate.", "Mezcla con la pasta."]], ["Alubias con verduras", "alubias cocidas, zanahoria, pimiento, cebolla, patatas", "L", "", ["Sofríe la cebolla, el pimiento y la zanahoria.", "Añade la patata en trozos y cubre de agua. Cuece 20 minutos.", "Echa las alubias enjuagadas y cuece 5 minutos más."]], ["Ensalada de lentejas", "lentejas cocidas, tomate, pimiento, cebolla, huevos", "L", "", ["Enjuaga las lentejas de bote.", "Mezcla con tomate, pimiento y cebolla picados.", "Añade huevo cocido y aliña."]], ["Caballa al horno con patatas", "caballa, patatas, cebolla, limón", "P", "A", ["Hornea patata y cebolla en rodajas 20 minutos a 200 °C.", "Pon los lomos de caballa encima con limón.", "Hornea 10 minutos más."]], ["Sardinas a la plancha con ensalada", "sardinas, lechuga, tomate, limón", "P", "A", ["Limpia las sardinas y hazlas a la plancha con sal gorda, 3 minutos por lado.", "Acompaña con ensalada y limón."]], ["Boquerones al horno con pimientos", "boquerones, pimiento, ajo, limón", "P", "A", ["Asa el pimiento en tiras 15 minutos.", "Pon los boquerones abiertos encima con ajo picado y limón.", "Hornea 8 minutos a 200 °C."]], ["Salmón a la plancha con arroz", "salmón, arroz, judías verdes, limón", "P", "A", ["Cuece el arroz y las judías verdes.", "Haz el salmón a la plancha, primero por la piel.", "Sirve con limón."]], ["Conejo al ajillo con patatas", "conejo, ajo, patatas", "C", "", ["Dora el conejo troceado con los ajos enteros.", "Añade un poco de agua y cuece tapado 30 minutos.", "Acompaña con patatas asadas."]], ["Pavo a la plancha con verduras", "filetes de pavo, calabacín, pimiento, cebolla", "C", "", ["Saltea las verduras en tiras.", "Haz el pavo a la plancha y sirve junto."]], ["Tortilla de calabacín con ensalada", "huevos, calabacín, cebolla, lechuga, tomate", "H", "", ["Pocha el calabacín y la cebolla.", "Mezcla con los huevos batidos y cuaja la tortilla.", "Acompaña con ensalada."]], ["Crema de verduras y yogur", "calabacín, puerro, zanahoria, patatas, yogures", "V", "", ["Cuece las verduras en agua 20 minutos y tritura.", "De postre, un yogur natural."]], ["Arroz con verduras", "arroz, calabacín, pimiento, judías verdes, tomate triturado", "V", "", ["Sofríe las verduras picadas y el tomate.", "Añade el arroz y el doble de agua.", "Cuece 18 minutos y reposa 5."]]].map((d,i)=>({id:'p'+i,n:d[0],ing:d[1].split(',').map(s=>s.trim()),tg:d[2],az:d[3]==='A',st:d[4]}));
 const SECT=[['Fruta y verdura',/zanahoria|patata|cebolla|pimiento|espinaca|ajo|lechuga|tomate$|calabac|puerro|berenjena|judías|limón|pepino|aguacate|champiñ|calabaza|fruta/i],['Carne',/pollo|carne|lomo|chorizo|jamón/i],['Pescado',/merluza|salmón|gamba|calamar|dorada/i],['Huevos y lácteos',/huevo|leche|yogur|quesit|mozzarella|queso/i],['Sin gluten',/sin gluten|maíz/i],['Despensa',/./]];
 const sect=n=>{if(/sin gluten|100 % maíz/i.test(n))return 'Sin gluten';for(const s of SECT)if(s[1].test(n))return s[0];return 'Despensa';};
 let S;try{S=JSON.parse(localStorage.getItem('menu-gf'))}catch(e){}
@@ -225,11 +220,33 @@ const save=()=>{try{localStorage.setItem('menu-gf',JSON.stringify(S))}catch(e){}
 const all=()=>DISHES.concat(S.own);
 const find=id=>all().find(d=>d.id===id);
 
+
+const TG={L:['Legumbre','#d9f2e6','#1f5a43'],P:['Pescado','#d6e9fb','#1d4a73'],C:['Carne','#fde2d6','#7a3a1d'],H:['Huevo','#fff1c2','#6b5410'],V:['Verdura','#ece4ff','#4a3a7a']};
+const tgl=d=>d&&d.tg&&TG[d.tg]?'<span class="tg" style="background:'+TG[d.tg][1]+';color:'+TG[d.tg][2]+'">'+TG[d.tg][0]+(d.az?' azul':'')+'</span>':'';
+const rcp=d=>d&&d.st&&d.st.length?'<details class="rd"><summary>Cómo se hace</summary><ol>'+d.st.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details>':'';
+S.legN=S.legN||2;
+const SLOT={'0c':'L','0n':'PA','1c':'P','1n':'H','2c':'L','2n':'P','3c':'C','3n':'L','4c':'L','4n':'H','5c':'V','5n':'V','6c':'C','6n':'V'};
+const LPRI=['0c','2c','4c','3n'];
+function renderCounts(){
+ const c={L:0,P:0,C:0,H:0};Object.values(S.plan).forEach(id=>{const d=find(id);if(d&&c[d.tg]!==undefined)c[d.tg]++;});
+ const row=(n,v,goal,max)=>'<div><b style="color:'+(max?(v>goal?'#c25b6b':'var(--ink)'):(v>=goal?'#2f8f6b':'var(--ink)'))+'">'+v+(max?'':' / '+goal)+'</b>'+n+(max?' (máx. '+goal+')':'')+'</div>';
+ $('cnts').innerHTML=row('Legumbres',c.L,S.legN)+row('Pescado',c.P,3)+row('Carne',c.C,3,1)+row('Huevo',c.H,4,1);
+ $('lg').innerHTML=[1,2,3,4].map(n=>'<button data-lg="'+n+'" class="'+(S.legN===n?'on':'')+'">'+n+'</button>').join('');
+}
+$('lg').onclick=e=>{const b=e.target.closest('[data-lg]');if(!b)return;S.legN=+b.dataset.lg;save();renderCounts();};
+$('healthy').onclick=()=>{const b=$('healthy');if(Object.keys(S.plan).length&&b.dataset.s!=='1'){b.dataset.s='1';b.textContent='¿Cambiar toda la semana?';return;}b.dataset.s='';b.textContent='Semana saludable';
+ const used=new Set(),L=LPRI.slice(0,S.legN);
+ Object.keys(SLOT).forEach(k=>{let t=SLOT[k];if(t==='L'&&!L.includes(k))t='V';
+  let pool=all().filter(d=>t==='PA'?d.tg==='P'&&d.az:d.tg===t);if(!pool.length)pool=all().filter(d=>d.tg===t[0]);
+  const fresh=pool.filter(d=>!used.has(d.id)),pick=(fresh.length?fresh:pool)[Math.floor(Math.random()*(fresh.length?fresh:pool).length)];
+  if(pick){S.plan[k]=pick.id;used.add(pick.id);}});
+ save();render();};
 function renderMenu(){
  const opts=all().slice().sort((a,b)=>a.n.localeCompare(b.n));
  const today=(new Date().getDay()+6)%7;
  const sel=(k)=>'<select data-k="'+k+'" aria-label="Plato"><option value="">Sin elegir</option>'+opts.map(d=>'<option value="'+d.id+'"'+(S.plan[k]===d.id?' selected':'')+'>'+esc(d.n)+'</option>').join('')+'</select>';
- $('days').innerHTML=DN.map((d,i)=>'<div class="day'+(i===today?' today':'')+'"><h3>'+d+(i===today?'<small>hoy</small>':'')+'</h3><div class="meal"><span>Comida</span>'+sel(i+'c')+'</div><div class="meal"><span>Cena</span>'+sel(i+'n')+'</div></div>').join('');
+ $('days').innerHTML=DN.map((d,i)=>'<div class="day'+(i===today?' today':'')+'"><h3>'+d+(i===today?'<small>hoy</small>':'')+'</h3><div class="meal"><span>Comida</span>'+sel(i+'c')+'</div>'+rcp(find(S.plan[i+'c']))+'<div class="meal"><span>Cena</span>'+sel(i+'n')+'</div>'+rcp(find(S.plan[i+'n']))+'</div>').join('');
+ renderCounts();
 }
 function items(){
  const m={};
@@ -251,10 +268,10 @@ function renderShop(){
  $('sub').textContent=n?n+' de 14 comidas planificadas · todo sin gluten':'Todos los platos sin gluten';
 }
 function renderDishes(){
- $('dishes').innerHTML='<h2>Tus platos</h2>'+(S.own.length?S.own.map(d=>'<div class="dish"><div><b>'+esc(d.n)+'</b><small>'+esc(d.ing.join(', '))+'</small></div><button class="del" data-d="'+d.id+'" aria-label="Borrar plato">×</button></div>').join(''):'<p class="note">Todavía no has añadido platos tuyos.</p>')+'<h2>Recetario</h2>'+DISHES.map(d=>'<div class="dish"><div><b>'+esc(d.n)+'</b><small>'+esc(d.ing.join(', '))+'</small></div></div>').join('');
+ $('dishes').innerHTML='<h2>Tus platos</h2>'+(S.own.length?S.own.map(d=>'<div class="dish"><div><b>'+esc(d.n)+tgl(d)+'</b><small>'+esc(d.ing.join(', '))+'</small>'+rcp(d).replace('class="rd"','class="rd" style="margin-left:0"')+'</div><button class="del" data-d="'+d.id+'" aria-label="Borrar plato">×</button></div>').join(''):'<p class="note">Todavía no has añadido platos tuyos.</p>')+'<h2>Recetario</h2>'+DISHES.slice().sort((a,b)=>a.tg.localeCompare(b.tg)||a.n.localeCompare(b.n)).map(d=>'<div class="dish"><div><b>'+esc(d.n)+tgl(d)+'</b><small>'+esc(d.ing.join(', '))+'</small>'+rcp(d).replace('class="rd"','class="rd" style="margin-left:0"')+'</div></div>').join('');
 }
 function render(){renderMenu();renderShop();renderDishes();if(typeof renderBaby==='function')renderBaby();}
-$('days').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.value)S.plan[k]=e.target.value;else delete S.plan[k];save();renderShop();});
+$('days').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.value)S.plan[k]=e.target.value;else delete S.plan[k];save();renderMenu();renderShop();});
 $('rand').onclick=()=>{
  const used=new Set(Object.values(S.plan));
  let pool=all().filter(d=>!used.has(d.id)).sort(()=>Math.random()-.5);
@@ -280,12 +297,19 @@ $('copy').onclick=()=>{
  try{navigator.clipboard.writeText(t).then(ok,()=>{fb(t);ok();});}catch(er){fb(t);ok();}
 };
 function fb(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();}
-$('db').onclick=()=>{const n=$('dn').value.trim(),ing=$('di').value.split(',').map(s=>s.trim()).filter(Boolean);if(!n){$('dn').focus();return;}if(!ing.length){$('di').focus();return;}S.own.push({id:'o'+Date.now(),n,ing});$('dn').value='';$('di').value='';save();render();};
+$('db').onclick=()=>{const n=$('dn').value.trim(),ing=$('di').value.split(',').map(s=>s.trim()).filter(Boolean);if(!n){$('dn').focus();return;}if(!ing.length){$('di').focus();return;}S.own.push({id:'o'+Date.now(),n,ing,tg:$('dt').value,st:$('ds').value.split('.').map(x=>x.trim()).filter(Boolean).map(x=>x+'.')});$('dn').value='';$('di').value='';$('ds').value='';save();render();};
 $('dishes').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='¿?';return;}S.own=S.own.filter(d=>d.id!==b.dataset.d);Object.keys(S.plan).forEach(k=>{if(S.plan[k]===b.dataset.d)delete S.plan[k];});save();render();});
 
 const FOODS=[['Frutas',['Plátano','Pera','Manzana cocida','Melocotón','Mango','Aguacate','Ciruela','Sandía','Melón','Mandarina','Fresas']],['Verduras',['Calabaza','Calabacín','Zanahoria','Patata','Boniato','Judías verdes','Brócoli','Puerro']],['Cereales y legumbres',['Arroz','Maíz','Lentejas','Garbanzos']],['Carne y pescado',['Pollo','Pavo','Ternera','Merluza','Salmón']],['Alérgenos frecuentes',['Huevo','Gluten (con el pediatra)','Yogur natural','Crema de frutos secos','Sésamo']]];
 S.baby=S.baby||{};
-function renderBaby(){
+
+const PUR=[['Plátano chafado',['Plátano'],'Chafa medio plátano muy maduro con el tenedor.'],['Pera y manzana',['Pera','Manzana cocida'],'Cuece la manzana pelada 10 minutos y tritúrala con pera madura.'],['Plátano y pera',['Plátano','Pera'],'Tritura plátano maduro con pera rallada.'],['Mango y plátano',['Mango','Plátano'],'Chafa mango maduro con plátano.'],['Aguacate y plátano',['Aguacate','Plátano'],'Chafa aguacate y plátano a partes iguales.'],['Melocotón y pera',['Melocotón','Pera'],'Pela el melocotón muy maduro y tritúralo con pera.'],['Calabaza y zanahoria',['Calabaza','Zanahoria'],'Cuece 20 minutos en agua sin sal y tritura.'],['Calabacín y patata',['Calabacín','Patata','Puerro'],'Cuece calabacín, patata y un trocito de puerro 20 minutos y tritura.'],['Boniato y zanahoria',['Boniato','Zanahoria'],'Cuece 20 minutos y tritura con un chorrito de aceite de oliva.'],['Judías verdes y patata',['Judías verdes','Patata'],'Cuece 20 minutos y tritura muy fino.'],['Verduras con pollo',['Calabaza','Patata','Pollo'],'Cuece las verduras con un trozo de pollo sin piel y tritura.'],['Merluza con calabacín',['Merluza','Calabacín','Patata'],'Cuece las verduras, añade la merluza los últimos 5 minutos, quita espinas y tritura.'],['Lentejas con arroz y zanahoria',['Lentejas','Zanahoria','Arroz'],'Cuece las lentejas con zanahoria y arroz y tritura muy fino.']];
+function renderPur(){
+ const okF=f=>S.baby[f]&&S.baby[f].v==='ok',badF=f=>S.baby[f]&&S.baby[f].v==='re';
+ const L=PUR.map(p=>({p,ok:p[1].every(okF),bad:p[1].some(badF),miss:p[1].filter(f=>!okF(f))})).sort((a,b)=>(b.ok-a.ok)||(a.miss.length-b.miss.length));
+ $('pur').innerHTML=L.map(x=>'<div class="dish" style="'+(x.ok?'border-color:var(--mint)':'')+(x.bad?';opacity:.55':'')+'"><div><b>'+esc(x.p[0])+(x.ok?'<span class="tg" style="background:#d9f2e6;color:#1f5a43">Ya puede</span>':'')+'</b><small>'+esc(x.p[2])+(x.ok?'':(x.bad?' · Contiene algo que le sentó mal.':' · Antes tiene que probar: '+esc(x.miss.join(', '))+'.'))+'</small></div></div>').join('');
+}
+function renderBaby(){renderPur();
  let n=0,bad=0;
  $('foods').innerHTML=FOODS.map(g=>'<div class="grp"><h3>'+g[0]+'</h3>'+g[1].map(f=>{const b=S.baby[f];if(b){n++;if(b.v==='re')bad++;}return '<div class="fd"><div>'+esc(f)+(b?'<small>Probado el '+b.d+(b.v==='re'?' · coméntalo con el pediatra':'')+'</small>':'')+'</div><div class="st">'+[['ok','✓','Le gusta'],['no','✗','No le gusta'],['re','!','Le sentó mal']].map(o=>'<button data-f="'+esc(f)+'" data-v="'+o[0]+'" aria-label="'+o[2]+'" class="'+(b&&b.v===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</div></div>';}).join('')+'</div>').join('');
  $('bcount').textContent=n?n+' alimentos probados'+(bad?' · '+bad+(bad===1?' le sentó mal':' le sentaron mal'):''):'Marca cada alimento la primera vez que lo pruebe.';
