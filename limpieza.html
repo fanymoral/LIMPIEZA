@@ -179,13 +179,13 @@ details li{margin:7px 0}
 {
 const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const DAILY=['Fregar los platos o poner el lavavajillas','Poner una lavadora','5 minutos de repaso en cocina y baño','10 minutos para recoger antes de dormir','Tender, doblar y guardar la ropa seca','Lavar y esterilizar biberones y tetinas','Sacar la basura y el reciclaje'];
+const DAILY=['Fregar los platos o poner el lavavajillas','Poner una lavadora','5 minutos de repaso en cocina y baño','10 minutos para recoger antes de dormir','Tender, doblar y guardar la ropa seca','Lavar y esterilizar biberones y tetinas','Sacar la basura y el reciclaje','Quitar las cacas y el pis apelmazado de la arena de los gatos','Si has puesto la secadora: limpiar el filtro de pelusas y vaciar el depósito de agua','Poner la Dreame'];
 const ROOMS={
-bano:{n:'Baño',s:['Ventila y saca alfombrilla, toallas y papelera','Rocía el producto en váter, lavabo y ducha y déjalo actuar','Quita el polvo de estanterías y muebles','Limpia el espejo con una microfibra húmeda y sécalo','Frota lavabo y grifos, aclara y seca','Frota la ducha o bañera de arriba abajo y aclara','Váter: primero por fuera y después por dentro con la escobilla','Vacía la papelera','Barre y friega, del fondo hacia la puerta']},
-cocina:{n:'Cocina',s:['Recoge la encimera y vacía o carga el lavavajillas','Quita el polvo de la parte alta de los muebles y la campana','Limpia frentes de armarios y tiradores','Desengrasa placa o fuegos y deja actuar','Limpia el frente de horno, nevera y lavavajillas','Repasa encimera y azulejos','Frota fregadero y grifo y sécalos','Saca la basura y limpia el cubo si hace falta','Limpia la mesa, las sillas y la trona','Cambia los paños de cocina','Barre y friega el suelo']},
-salon:{n:'Salón',s:['Ventila y recoge juguetes, mantas y cojines','Quita telarañas y el polvo de lámparas y estanterías','Limpia la tele con un paño seco y los muebles','Pasa una bayeta por mandos, interruptores y pomos','Limpia espejos y cristales de las puertas','Aspira el sofá y sacude los cojines','Aspira y friega el suelo']},
-dorm:{n:'Mi dormitorio',s:['Ventila la habitación','Recoge la ropa y lo que esté fuera de su sitio','Polvo de arriba abajo: lámpara, armario, mesitas y cabecero','Limpia espejos, interruptores y pomos','Aspira, también debajo de la cama, y friega']},
-bebe:{n:'Habitación del bebé',s:['Ventila la habitación','Lava con agua y jabón neutro los juguetes que se mete en la boca','Limpia el cambiador y su funda','Polvo de la cuna y sus muebles, solo con paño húmedo','Repón pañales, toallitas y cremas','Aparta la ropa que ya no le vale','Lava su ropa, baberos y mantitas con detergente suave','Aspira y friega el suelo']},
+bano:{n:'Baño',s:['Ventila, saca al bebé del baño y ponte guantes','Saca alfombrilla, toallas y papelera','Echa un chorrito de lejía por dentro del váter, por el borde, y déjala actuar mientras haces lo demás','Quita el polvo de estanterías y muebles','Limpia el toallero con una bayeta húmeda y sécalo (si es eléctrico, apagado y frío)','Limpia el espejo con una microfibra húmeda y sécalo','Frota lavabo y grifos, aclara y seca','Bañera: lávala con agua caliente y jabón, con una esponja que no raye','Bañera: desinfecta con lejía rebajada (un chorrito, unos 20 ml, en un litro de agua), deja 5 minutos y aclara muy bien','Váter: frota por dentro con la escobilla y tira de la cadena; por fuera, bayeta con lejía rebajada','Vacía la papelera','Pasa la Dreame y repasa a mano detrás del váter y los rincones']},
+cocina:{n:'Cocina',s:['Recoge la encimera y vacía o carga el lavavajillas','Quita el polvo de la parte alta de los muebles y la campana','Limpia frentes de armarios y tiradores','Desengrasa placa o fuegos y deja actuar','Limpia el frente de horno, nevera y lavavajillas','Repasa encimera y azulejos','Frota fregadero y grifo y sécalos','Saca la basura y limpia el cubo si hace falta','Limpia la mesa, las sillas y la trona','Cambia los paños de cocina','Pasa la Dreame y repasa a mano debajo de la mesa y las sillas']},
+salon:{n:'Salón',s:['Ventila y recoge juguetes, mantas y cojines','Quita telarañas y el polvo de lámparas y estanterías','Limpia la tele con un paño seco y los muebles','Pasa una bayeta por mandos, interruptores y pomos','Limpia espejos y cristales de las puertas','Aspira el sofá y sacude los cojines','Pasa la Dreame y repasa a mano los rincones']},
+dorm:{n:'Mi dormitorio',s:['Ventila la habitación','Recoge la ropa y lo que esté fuera de su sitio','Polvo de arriba abajo: lámpara, armario, mesitas y cabecero','Limpia espejos, interruptores y pomos','Pasa la Dreame y aspira a mano debajo de la cama donde no llegue']},
+bebe:{n:'Habitación del bebé',s:['Ventila la habitación','Lava con agua y jabón neutro los juguetes que se mete en la boca','Limpia el cambiador y su funda','Polvo de la cuna y sus muebles, solo con paño húmedo','Repón pañales, toallitas y cremas','Aparta la ropa que ya no le vale','Lava su ropa, baberos y mantitas con detergente suave','Pasa la Dreame y repasa a mano los rincones']},
 patio:{n:'Patio',s:['Recoge hojas y lo que haya por el suelo','Barre o pasa la manguera','Limpia la mesa y las sillas de fuera','Quita telarañas de esquinas y techos','Riega y quita las hojas secas a las plantas','Limpia el cristal de la puerta que da al patio','Friega el suelo si hace falta','Lava el comedero y el bebedero de los gatos']}
 };
 const BASE={1:'bano',2:'cocina',3:'salon',4:'dorm',5:'bebe',6:'patio'};
@@ -202,7 +202,7 @@ const EXTRA={
 '4-3':['Debajo de la cama y encima del armario'],
 '5-2':['Carrito y silla del coche del bebé'],
 '5-4':['Lavar peluches y mantitas'],
-'6-1':['Vaciar la aspiradora, limpiar su filtro y lavar la mopa'],
+'6-1':['Vaciar la aspiradora, limpiar su filtro y lavar la mopa','Secadora: enjuagar el filtro del condensador o la esponja y dejarlo secar'],
 '6-2':['Lavadora: goma, cajetín y un lavado en vacío a 60 °C'],
 '6-4':['Lavar por dentro los cubos de basura y reciclaje']
 };
@@ -217,8 +217,8 @@ const ROOMSTEPS=[
 ['Cocina',ROOMS.cocina.s.concat(['Semana 1: nevera por dentro','Semana 2: filtros de la campana','Semana 3: microondas','Semana 4: filtro del lavavajillas','Cada 3 meses: horno'])],
 ['Salón',ROOMS.salon.s.concat(['Semana 1: interruptores y pomos de toda la casa','Semana 3: mover el sofá, rodapiés y puertas','Semana 4: radiadores y enchufes'])],
 ['Baño',ROOMS.bano.s.concat(['Semana 2: juntas y cal','Semana 4: mampara, espejos y alcachofa'])],
-['Patio',ROOMS.patio.s.concat(['Semana 1: aspiradora y mopa','Semana 2: lavadora','Semana 4: cubos de basura','Abril: persianas y marcos de las ventanas'])],
-['Seguridad con el bebé',['Nunca mezcles lejía con amoniaco, vinagre ni otros productos','Ventila y mantén al bebé fuera de la habitación con productos fuertes','Productos guardados en alto o con cierre','Cuna, cambiador y juguetes: solo agua y jabón neutro','Ni cubos de agua ni sprays a su alcance']]
+['Patio',ROOMS.patio.s.concat(['Cada 2 semanas (sábado): cambiar toda la arena de los gatos','Semana 1: aspiradora, mopa y filtro del condensador de la secadora','Semana 2: lavadora','Semana 4: cubos de basura','Abril: persianas y marcos de las ventanas'])],
+['Seguridad con el bebé',['Nunca mezcles lejía con amoniaco, vinagre ni otros productos. Si quitas la cal con vinagre, hazlo otro día o aclara muy bien antes','Ventila y mantén al bebé fuera de la habitación con productos fuertes','Productos guardados en alto o con cierre','Cuna, cambiador y juguetes: solo agua y jabón neutro','Ni cubos de agua ni sprays a su alcance']]
 ];
 
 const $=id=>document.getElementById(id);
@@ -244,6 +244,7 @@ function plan(d){
   (EXTRA[wd+'-'+w]||[]).forEach((t,i)=>items.push({id:'e'+i,t,g:r.n,x:'Extra',p:2}));
   if(wd===6)ROPA.forEach((t,i)=>items.push({id:'r'+i,t,g:'Sábanas y toallas',p:1}));
   if(wd===3)['Cambia las toallas de baño','Cambia las toallas de manos y los paños de cocina'].forEach((t,i)=>items.push({id:'w'+i,t,g:'Toallas de mitad de semana',p:1}));
+  if(wd===6&&Math.round((d-new Date(2026,11,19,12))/864e5/7)%2===0)items.push({id:'ga',t:'Cambia toda la arena de los gatos y lava el arenero con agua y jabón neutro',g:'Gatos',x:'Cada 2 semanas',p:2});
   if(wd===6&&w===2&&(m===3||m===9))items.push({id:'ar',t:'Cambio de armario: guarda la ropa de la temporada pasada y saca la nueva, también la del bebé',g:'Cambio de armario',x:'Abril y octubre',p:3});
   if(wd===6&&w===4)items.push({id:'q',t:TRI[m%3],g:r.n,x:'Cada 3 meses',p:3});
   if(wd===6&&w===4&&m===3)items.push({id:'y',t:'Persianas y marcos de las ventanas',g:r.n,x:'Una vez al año',p:3});
