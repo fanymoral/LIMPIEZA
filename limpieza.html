@@ -181,41 +181,43 @@ const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DAILY=['Fregar los platos o poner el lavavajillas','Poner una lavadora','5 minutos de repaso en cocina y baño','10 minutos para recoger antes de dormir','Tender, doblar y guardar la ropa seca','Lavar y esterilizar biberones y tetinas','Sacar la basura y el reciclaje'];
 const ROOMS={
-bano:{n:'Baño',s:['Ventila y saca alfombrilla, toallas y papelera','Rocía el producto en váter, lavabo y ducha y déjalo actuar','Quita el polvo de estanterías y muebles','Limpia el espejo con una microfibra húmeda y sécalo','Frota lavabo y grifos, aclara y seca','Frota la ducha o bañera de arriba abajo y aclara','Váter: primero por fuera y después por dentro con la escobilla','Vacía la papelera y pon toallas limpias','Barre y friega, del fondo hacia la puerta']},
-cocina:{n:'Cocina',s:['Recoge la encimera y vacía o carga el lavavajillas','Quita el polvo de la parte alta de los muebles y la campana','Limpia frentes de armarios y tiradores','Desengrasa placa o fuegos y deja actuar','Limpia el frente de horno, nevera y lavavajillas','Repasa encimera y azulejos','Frota fregadero y grifo y sécalos','Saca la basura y limpia el cubo si hace falta','Barre y friega el suelo','Limpia la mesa, las sillas y la trona']},
-suelos:{n:'Suelos de toda la casa',s:['Recoge del suelo juguetes, zapatos y cosas sueltas','Sube las sillas o apártalas','Aspira habitación por habitación, esquinas incluidas','Sacude el felpudo de la entrada','Friega empezando por el fondo de la casa y terminando en la puerta','Ventila mientras se seca']},
-polvo:{n:'Quitar el polvo',s:['Telarañas de las esquinas y techos','Lámparas y parte alta de los armarios','Estanterías y muebles, de arriba abajo','Tele y pantallas con un paño seco','Mesitas, cabeceros y marcos','Mandos del sofá y de la tele','Espejos y cristales de las puertas']},
-camas:{n:'Sábanas y toallas',s:['Ventila los dormitorios','Quita sábanas y fundas de almohada','Pon la ropa de cama a lavar','Recoge la ropa y lo que esté fuera de su sitio','Pon sábanas limpias','Cambia todas las toallas de la casa','Paños de cocina y baberos a lavar']},
-bebe:{n:'Zona del bebé',s:['Lava con agua y jabón neutro los juguetes que se mete en la boca','Limpia el cambiador y su funda','Polvo de la cuna y sus muebles, solo con paño húmedo','Repón pañales, toallitas y cremas','Aparta la ropa que ya no le vale','Aspira y friega su zona','Lava su ropa, baberos y mantitas con detergente suave']}
+bano:{n:'Baño',s:['Ventila y saca alfombrilla, toallas y papelera','Rocía el producto en váter, lavabo y ducha y déjalo actuar','Quita el polvo de estanterías y muebles','Limpia el espejo con una microfibra húmeda y sécalo','Frota lavabo y grifos, aclara y seca','Frota la ducha o bañera de arriba abajo y aclara','Váter: primero por fuera y después por dentro con la escobilla','Vacía la papelera','Barre y friega, del fondo hacia la puerta']},
+cocina:{n:'Cocina',s:['Recoge la encimera y vacía o carga el lavavajillas','Quita el polvo de la parte alta de los muebles y la campana','Limpia frentes de armarios y tiradores','Desengrasa placa o fuegos y deja actuar','Limpia el frente de horno, nevera y lavavajillas','Repasa encimera y azulejos','Frota fregadero y grifo y sécalos','Saca la basura y limpia el cubo si hace falta','Limpia la mesa, las sillas y la trona','Cambia los paños de cocina','Barre y friega el suelo']},
+salon:{n:'Salón',s:['Ventila y recoge juguetes, mantas y cojines','Quita telarañas y el polvo de lámparas y estanterías','Limpia la tele con un paño seco y los muebles','Pasa una bayeta por mandos, interruptores y pomos','Limpia espejos y cristales de las puertas','Aspira el sofá y sacude los cojines','Aspira y friega el suelo']},
+dorm:{n:'Mi dormitorio',s:['Ventila la habitación','Recoge la ropa y lo que esté fuera de su sitio','Polvo de arriba abajo: lámpara, armario, mesitas y cabecero','Limpia espejos, interruptores y pomos','Aspira, también debajo de la cama, y friega']},
+bebe:{n:'Habitación del bebé',s:['Ventila la habitación','Lava con agua y jabón neutro los juguetes que se mete en la boca','Limpia el cambiador y su funda','Polvo de la cuna y sus muebles, solo con paño húmedo','Repón pañales, toallitas y cremas','Aparta la ropa que ya no le vale','Lava su ropa, baberos y mantitas con detergente suave','Aspira y friega el suelo']},
+patio:{n:'Patio',s:['Recoge hojas y lo que haya por el suelo','Barre o pasa la manguera','Limpia la mesa y las sillas de fuera','Quita telarañas de esquinas y techos','Riega y quita las hojas secas a las plantas','Limpia el cristal de la puerta que da al patio','Friega el suelo si hace falta','Lava el comedero y el bebedero de los gatos']}
 };
-const BASE={1:'bano',2:'cocina',3:'suelos',4:'polvo',5:'camas',6:'bebe'};
+const BASE={1:'bano',2:'cocina',3:'salon',4:'dorm',5:'bebe',6:'patio'};
 const EXTRA={
 '1-2':['Juntas: bicarbonato con agua oxigenada y cepillo viejo','Cal de grifos: trapo con vinagre 30 minutos'],
 '1-4':['Mampara y espejos a fondo con agua y vinagre','Alcachofa de la ducha en remojo con vinagre'],
 '2-1':['Nevera: sacar todo, tirar lo caducado y limpiar con agua y bicarbonato'],
 '2-2':['Filtros de la campana en agua muy caliente con desengrasante'],
 '2-3':['Microondas: bol de agua con limón 3–5 minutos y limpiar con el vapor'],
-'3-3':['Mover el sofá y aspirar debajo de sofás y camas'],
-'4-1':['Interruptores, pomos y mandos con una bayeta'],
-'4-3':['Rodapiés y puertas'],
 '2-4':['Filtro del lavavajillas y gomas de la puerta'],
-'3-1':['Vaciar la aspiradora, limpiar su filtro y lavar la mopa'],
-'4-4':['Radiadores, rejillas y enchufes'],
-'5-2':['Lavadora: goma, cajetín y un lavado en vacío a 60 °C'],
-'5-4':['Lavar por dentro los cubos de basura y reciclaje'],
-'6-2':['Carrito y silla del coche del bebé']
+'3-1':['Interruptores, pomos y mandos de toda la casa con una bayeta'],
+'3-3':['Mover el sofá y aspirar debajo, rodapiés y puertas'],
+'3-4':['Radiadores, rejillas y enchufes'],
+'4-3':['Debajo de la cama y encima del armario'],
+'5-2':['Carrito y silla del coche del bebé'],
+'5-4':['Lavar peluches y mantitas'],
+'6-1':['Vaciar la aspiradora, limpiar su filtro y lavar la mopa'],
+'6-2':['Lavadora: goma, cajetín y un lavado en vacío a 60 °C'],
+'6-4':['Lavar por dentro los cubos de basura y reciclaje']
 };
-const TRI=['Horno (pasta de bicarbonato toda la noche) y nevera a fondo','Cristales de las ventanas','Lámparas y techos'];
+const TRI=['Horno (pasta de bicarbonato toda la noche) y nevera a fondo','Cristales de las ventanas de toda la casa','Lámparas y techos de toda la casa'];
 const SEMI='Este mes toca: dar la vuelta al colchón y aspirarlo, lavar almohadas, cortinas y edredones, descongelar el congelador y ordenar armarios.';
-const FREQ={bano:7,cocina:7,suelos:7,polvo:7,camas:7,bebe:7};
+const ROPA=['Quita las sábanas de tu cama y ponlas a lavar','Cambia las sábanas de la cuna','Cambia todas las toallas de baño','Cambia las toallas de manos y los paños de cocina','Pon sábanas limpias en las camas'];
+const FREQ={bano:7,cocina:7,salon:7,dorm:7,bebe:7,patio:7};
 const ROOMSTEPS=[
-['Baño',ROOMS.bano.s.concat(['Semana 2: juntas y cal','Semana 4: mampara, espejos y alcachofa'])],
+['Sábanas y toallas',['Sábados: sábanas de tu cama y de la cuna, todas las toallas y los paños de cocina','Miércoles: toallas de baño, de manos y paños de cocina otra vez','Sábanas de la cuna antes si se manchan']],
+['Mi dormitorio',ROOMS.dorm.s.concat(['Semana 3: debajo de la cama y encima del armario','Abril y octubre: cambio de armario','Dos veces al año: colchón y armario'])],
+['Habitación del bebé',ROOMS.bebe.s.concat(['Semana 2: carrito y silla del coche','Semana 4: peluches y mantitas'])],
 ['Cocina',ROOMS.cocina.s.concat(['Semana 1: nevera por dentro','Semana 2: filtros de la campana','Semana 3: microondas','Semana 4: filtro del lavavajillas','Cada 3 meses: horno'])],
-['Dormitorios',['Ventila y quita las sábanas','Recoge la ropa','Polvo de arriba abajo: lámpara, armarios, mesitas y cabecero','Interruptores y pomos','Pon sábanas limpias','Aspira, también debajo de la cama, y friega','Dos veces al año: colchón y armario']],
-['Salón',['Recoge juguetes, mantas y cojines','Telarañas y polvo de las lámparas','Estanterías, tele (paño seco) y muebles','Mandos, interruptores y pomos','Aspira el sofá y sacude los cojines','Aspira y friega','Semana 3: debajo del sofá, rodapiés y puertas']],
-['Zona del bebé',ROOMS.bebe.s.concat(['Semana 2: carrito y silla del coche'])],
-['Lavadero y electrodomésticos',['Semana 2: lavadora (goma, cajetín y lavado en vacío a 60 °C)','Semana 4: filtro del lavavajillas','Semana 1 (miércoles): vaciar la aspiradora y lavar la mopa','Semana 4 (viernes): lavar los cubos de basura','Dos veces al año: descongelar el congelador','Una vez al año (abril): persianas y marcos de las ventanas']],
-['Entrada y pasillo',['Ordena zapatos, abrigos y bolsos','Limpia la puerta, el pomo y los interruptores','Sacude el felpudo','Aspira y friega']],
+['Salón',ROOMS.salon.s.concat(['Semana 1: interruptores y pomos de toda la casa','Semana 3: mover el sofá, rodapiés y puertas','Semana 4: radiadores y enchufes'])],
+['Baño',ROOMS.bano.s.concat(['Semana 2: juntas y cal','Semana 4: mampara, espejos y alcachofa'])],
+['Patio',ROOMS.patio.s.concat(['Semana 1: aspiradora y mopa','Semana 2: lavadora','Semana 4: cubos de basura','Abril: persianas y marcos de las ventanas'])],
 ['Seguridad con el bebé',['Nunca mezcles lejía con amoniaco, vinagre ni otros productos','Ventila y mantén al bebé fuera de la habitación con productos fuertes','Productos guardados en alto o con cierre','Cuna, cambiador y juguetes: solo agua y jabón neutro','Ni cubos de agua ni sprays a su alcance']]
 ];
 
@@ -240,6 +242,9 @@ function plan(d){
   const r=ROOMS[BASE[wd]];title=r.n;sub='Semana '+w+' del mes';
   r.s.forEach((t,i)=>items.push({id:'b'+i,t,g:r.n,p:heavy(t)}));
   (EXTRA[wd+'-'+w]||[]).forEach((t,i)=>items.push({id:'e'+i,t,g:r.n,x:'Extra',p:2}));
+  if(wd===6)ROPA.forEach((t,i)=>items.push({id:'r'+i,t,g:'Sábanas y toallas',p:1}));
+  if(wd===3)['Cambia las toallas de baño','Cambia las toallas de manos y los paños de cocina'].forEach((t,i)=>items.push({id:'w'+i,t,g:'Toallas de mitad de semana',p:1}));
+  if(wd===6&&w===2&&(m===3||m===9))items.push({id:'ar',t:'Cambio de armario: guarda la ropa de la temporada pasada y saca la nueva, también la del bebé',g:'Cambio de armario',x:'Abril y octubre',p:3});
   if(wd===6&&w===4)items.push({id:'q',t:TRI[m%3],g:r.n,x:'Cada 3 meses',p:3});
   if(wd===6&&w===4&&m===3)items.push({id:'y',t:'Persianas y marcos de las ventanas',g:r.n,x:'Una vez al año',p:3});
  }
