@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Calora">
 <meta name="application-name" content="Calora">
 <title>Calora · Calculadora</title>
-<meta name="claude:search" content="Calculadora para hacer wax melts, velas en vaso y mikados: calcula los gramos de cera y fragancia, el coste por pieza y del lote, y el precio de venta con su ganancia y margen. Guarda recetas y precios de materiales. Estilo elegante en marfil, salvia y cacao. Parecida a una calculadora de costes de velas artesanas.">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -50,6 +50,15 @@ header p{margin:6px 0 0;color:var(--mut);font-style:italic;font-family:"Cormoran
 .type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0 0}
 .type button{min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:500;line-height:1.2;padding:6px}
 .type button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.type[hidden]{display:none}
+#size{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+#size button{min-height:46px}
+#size button[aria-pressed=true]{background:var(--acc2);color:var(--ink);border-color:var(--acc)}
+.cmp{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cmp th{font-weight:500;font-size:12.5px;color:var(--mut)}
+.cmp th,.cmp td{text-align:right;padding:10px 2px;border-bottom:1px solid var(--line)}
+.cmp th:first-child,.cmp td:first-child{text-align:left;font-weight:500}
+.cmp tr:last-child td{border-bottom:0}
 </style>
 <header><div class="wrap">
  <svg class="ill" viewBox="0 0 140 110" aria-hidden="true"><ellipse cx="70" cy="100" rx="56" ry="6" fill="#000" opacity=".06"/><path d="M70 10c7 9 9 15 9 20a9 9 0 0 1-18 0c0-5 3-11 9-20z" fill="#f2b56b"/><path d="M70 20c3 5 4 8 4 10a4 4 0 0 1-8 0c0-2 1-5 4-10z" fill="#fff3d6"/><rect x="69" y="36" width="2" height="8" fill="#2f2622"/><rect x="44" y="44" width="52" height="54" rx="10" fill="#e9ece2" stroke="#7d8f6e" stroke-width="2"/><rect x="44" y="44" width="52" height="12" rx="6" fill="#f8f4ee" stroke="#7d8f6e" stroke-width="2"/><rect x="54" y="66" width="32" height="18" rx="3" fill="#fffdf9"/><path d="M60 75h20" stroke="#7d8f6e" stroke-width="2"/><path d="M18 92c0-5 4-8 8-5 4-3 8 0 8 5-2 4-8 7-8 7s-6-3-8-7z" fill="#e8cfc1"/><path d="M106 92c0-5 4-8 8-5 4-3 8 0 8 5-2 4-8 7-8 7s-6-3-8-7z" fill="#c9d3bd"/></svg>
@@ -78,6 +87,7 @@ header p{margin:6px 0 0;color:var(--mut);font-style:italic;font-family:"Cormoran
  <div class="tabs" role="tablist"><button role="tab" id="ct1" aria-selected="true">Calcular</button><button role="tab" id="ct2" aria-selected="false">Materiales</button><button role="tab" id="ct3" aria-selected="false">Lotes</button><button role="tab" id="ct4" aria-selected="false">Pedidos</button></div>
  <section id="c1">
  <div class="type" id="type"><button data-t="melt" aria-pressed="true">Wax melts</button><button data-t="vela" aria-pressed="false">Vela en vaso</button><button data-t="mik" aria-pressed="false">Mikado</button></div>
+ <div class="type" id="size" role="group" aria-label="Tamaño del wax melt"><button data-z="30">30 g</button><button data-z="50">50 g</button><button data-z="100">100 g</button><button data-z="otro">Otro</button></div>
 
 <style>
 h2{font-size:26px;margin:26px 0 6px}
@@ -90,6 +100,7 @@ h2{font-size:26px;margin:26px 0 6px}
 </style>
  <h2>El lote</h2>
  <div class="card" id="lot"></div>
+ <p class="warn" id="salen" aria-live="polite"></p>
 
 <style>
 .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
@@ -111,8 +122,11 @@ h2{font-size:26px;margin:26px 0 6px}
  <h2>Precio de venta</h2>
  <div class="card" id="sell"></div>
  <div class="res" id="prof"></div>
+ <div id="cmpw"><h2>Tus tres tamaños</h2><div class="card"><table class="cmp" id="cmp"></table></div><p class="warn">Por pieza. Toca un tamaño arriba para poner su envase, su etiqueta y su precio. La fragancia y el colorante son los mismos para todos.</p></div>
 
- <h2>Precios de tus materiales</h2>
+ <div id="envw"><h2>Pedido con envío</h2><div class="card" id="env"></div><div class="res" id="envr"></div><p class="warn" id="envn" aria-live="polite"></p></div>
+
+ <h2>Tus materiales y tu hora</h2>
  <div class="card" id="mat"></div>
  <p class="warn">Los precios de partida son orientativos: pon los de tus proveedores y se quedan guardados.</p>
 
@@ -134,7 +148,7 @@ h2{font-size:26px;margin:26px 0 6px}
 
  <div class="tips"><b>A tener en cuenta</b><ul>
   <li>No pases del porcentaje máximo de fragancia que indique tu cera o tu base.</li>
-  <li>En el mikado se cuenta 1 ml de fragancia como 1 g, que es aproximado.</li>
+  <li>1 ml de fragancia se cuenta como 1 g, que es aproximado. Si la pesas en báscula, usa el mismo número en gramos.</li>
   <li>Para vender, revisa el etiquetado de seguridad (CLP) que pide la UE para productos con fragancia.</li>
  </ul></div>
  </section>
@@ -142,7 +156,7 @@ h2{font-size:26px;margin:26px 0 6px}
   <h2>Fragancias</h2><div class="ls" id="mfr"></div>
   <h2>Ceras y bases</h2><div class="ls" id="mwx"></div>
   <div class="frm"><b>Añadir material</b>
-   <div class="g2"><label>Tipo<select id="mt"><option value="fr">Fragancia</option><option value="wx">Cera o base</option></select></label><label>Gramos que tengo<input id="mg" type="number" inputmode="decimal" min="0"></label></div>
+   <div class="g2"><label>Tipo<select id="mt"><option value="fr">Fragancia</option><option value="wx">Cera o base</option></select></label><label>Cantidad (ml o g)<input id="mg" type="number" inputmode="decimal" min="0"></label></div>
    <label>Nombre<input id="mn" placeholder="Vainilla y ámbar"></label>
    <div class="row"><button class="btn" id="madd">Añadir</button></div></div>
   <p class="warn">Al registrar un lote, la fragancia y la cera que usa se descuentan solas de aquí. En rojo, lo que está por debajo del mínimo.</p>
@@ -181,17 +195,53 @@ const LOT={
  vela:[['n','Número de velas','',6],['w','Peso por vela (g)','cera + fragancia',180],['f','Fragancia (%)','sobre el peso de la cera',8],['wk','Mecha por vela (€)','',0.15],['jar','Vaso o lata (€)','',1.2],['col','Colorante del lote (€)','opcional',0.5],['pk','Caja por vela (€)','',0.6],['lb','Etiqueta por vela (€)','',0.1]],
  mik:[['n','Número de mikados','',6],['w','Capacidad (ml)','',100],['f','Fragancia (%)','sobre el total',20],['bt','Botella por unidad (€)','',1.3],['rd','Varillas por unidad (€)','',0.4],['pk','Caja por unidad (€)','',0.6],['lb','Etiqueta por unidad (€)','',0.1]]
 };
-const MAT=[['wax','Cera (€/kg)','soja, coco o parafina',6],['fr','Fragancia (€ por 100 g)','',8],['base','Base de mikado (€/litro)','',12]];
+const MAT=[['wax','Cera (€/kg)','soja, coco o parafina',6],['fr','Fragancia (€ por 100 ml)','',8],['base','Base de mikado (€/litro)','',12],['hora','Tu hora de trabajo (€)','lo que quieres cobrar por tu tiempo',0]];
+Object.keys(LOT).forEach(t=>LOT[t].push(['ex','Extras por pieza (€)','lazo, tarjeta, relleno, pegatina',0],['luz','Luz o gas del lote (€)','',0],['min','Tu tiempo en el lote (minutos)','hacer, envasar y etiquetar',0],['otr','Otros gastos del lote (€)','guantes, papel, moldes, portes del material',0]));
 let S;try{S=JSON.parse(localStorage.getItem('calora'))}catch(e){}
 if(!S||!S.lot){S={t:'melt',lot:{},mat:{},sell:{},saves:[]};}
 const save=()=>{try{localStorage.setItem('calora',JSON.stringify(S))}catch(e){}};
-const val=(k)=>{const L=S.lot[S.t]||{};return k in L?L[k]:LOT[S.t].find(x=>x[0]===k)[3];};
+if(!S.sz)S.sz='50';
+if(!(S.px>=2)){S.lot.melt=Object.assign({},S.lot.melt,{f:10});}
+if(!(S.px>=1)){
+ S.mat=S.mat||{};S.mat.wax=8;S.mat.fr=13.33;
+ S.lot.melt=Object.assign({},S.lot.melt,{col:0.21,otr:0.15});
+ S.lot.melt30=Object.assign({},S.lot.melt30,{pk:0.22});
+}
+if(!(S.px>=3)){S.lot.melt30=Object.assign({},S.lot.melt30,{pk:0.025});S.px=3;save();}
+if(!(S.px>=4)){S.lot.melt50=Object.assign({},S.lot.melt50,{pk:0.22});S.px=4;save();}
+if(!(S.px>=5)){['melt','melt30','melt50','melt100'].forEach(k=>{S.lot[k]=Object.assign({},S.lot[k],{lb:0});});S.px=5;save();}
+if(!(S.px>=6)){S.lot.melt100=Object.assign({},S.lot.melt100,{pk:0.44});S.px=6;save();}
+if(!(S.px>=7)){S.lot.melt=Object.assign({},S.lot.melt,{min:60});S.px=7;save();}
+if(!(S.px>=8)){S.lot.melt=Object.assign({},S.lot.melt,{min:300});S.px=8;save();}
+if(!(S.px>=9)){S.lot.melt=Object.assign({},S.lot.melt,{min:60});S.px=9;save();}
+if(!(S.px>=10)){S.lot.melt=Object.assign({},S.lot.melt,{min:30});S.px=10;save();}
+if(!(S.px>=11)){S.mat.hora=10;S.px=11;save();}
+if(!(S.px>=12)){S.sell=Object.assign({},S.sell,{melt30:3.5,melt50:5.5,melt100:10});S.px=12;save();}
+if(!(S.px>=13)){S.mat.fr=10;S.px=13;save();}
+S.env=Object.assign({q30:1,q50:1,q100:1,box:0.45,fill:0.2,tr:5.28,ch:5.95,free:50},S.env);
+const ENV=[['q30','Piezas de 30 g',''],['q50','Piezas de 50 g',''],['q100','Piezas de 100 g',''],['box','Caja de envío (€)','una por pedido'],['fill','Relleno y cinta (€)','papel kraft, pegatina'],['tr','Lo que te cobra el transporte (€)','InPost, Correos…'],['ch','Lo que cobras de envío (€)',''],['free','Envío gratis desde (€)','pon 0 si no lo ofreces']];
+const sized=()=>S.t==='melt'&&S.sz!=='otro';
+const LK=()=>sized()?'melt'+S.sz:S.t;
+const PER=['n','pk','lb','ex'];
+{const m=LOT.melt.find(x=>x[0]==='min');m[1]='Tu tiempo por cada 100 g (minutos)';m[2]='hacer y envasar, sin contar el enfriado';}
+const keyFor=k=>sized()&&PER.includes(k)?LK():S.t;
+const fits=(wax,z)=>z>0?Math.floor(wax*(1+num(val('f'))/100)/z+1e-6):0;
+const waxNow=()=>S.by==='wax'?num(S.wax):compute().base;
+const val=(k)=>{if(k==='w'&&sized())return S.sz;if(k==='n'&&S.t==='melt'&&S.by==='wax')return fits(num(S.wax),num(val('w')));const A=S.lot[keyFor(k)]||{},B=S.lot[S.t]||{};if(k in A)return A[k];if(k==='pk'&&sized()&&S.sz==='30')return 0.1;return k in B?B[k]:LOT[S.t].find(x=>x[0]===k)[3];};
+const atSize=(z,fn)=>{const o=S.sz;S.sz=z;const r=fn();S.sz=o;return r;};
+const sugFor=()=>{const r=compute(),m=r.pc-r.lab;return Math.ceil(Math.max(m*2.5,r.lab+m*1.5)*2-1e-9)/2;};
+const priceFor=pc=>{const v=S.sell[LK()];return v!==undefined&&v!==''?num(v):sugFor(pc);};
 const mat=k=>k in S.mat?S.mat[k]:MAT.find(x=>x[0]===k)[3];
 
 function field(id,lab,sub,v,grp){return '<label class="f"><span>'+lab+(sub?'<small>'+sub+'</small>':'')+'</span><input data-g="'+grp+'" data-k="'+id+'" type="number" inputmode="decimal" min="0" step="any" value="'+v+'"></label>';}
 function form(){
  document.querySelectorAll('#type button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));
- $('lot').innerHTML=LOT[S.t].map(x=>field(x[0],x[1],x[2],val(x[0]),'lot')).join('');
+ $('size').hidden=S.t!=='melt';
+ if(S.t==='melt'&&S.by!=='wax'){S.wax=Math.ceil(compute().base-1e-6);S.by='wax';save();}
+ document.querySelectorAll('#size button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===S.sz));
+ $('lot').innerHTML=LOT[S.t].filter(x=>!(x[0]==='w'&&sized())&&!(x[0]==='n'&&S.t==='melt')).map(x=>{const pk=x[0]==='pk'&&sized();return field(x[0],pk?(S.sz==='30'?'Bolsita (€)':S.sz==='100'?'Dos cajas de 50 g (€)':'Caja (€)'):x[1],pk?(S.sz==='100'?'lo que cuestan las dos juntas':'lo que te cuesta cada una'):x[2],val(x[0]),'lot');}).join('');
+ if(S.t==='melt')$('lot').insertAdjacentHTML('afterbegin',field('cera','Cera que derrites (g)','sin contar la fragancia',Math.round(waxNow()),'cera'));
+ if(S.t==='melt')$('env').innerHTML=ENV.map(x=>field(x[0],x[1],x[2],S.env[x[0]],'env')).join('');
  const mats=MAT.filter(m=>S.t==='mik'?m[0]!=='wax':m[0]!=='base');
  $('mat').innerHTML=mats.map(x=>field(x[0],x[1],x[2],mat(x[0]),'mat')).join('');
 }
@@ -207,33 +257,55 @@ function compute(){
   mc=base/1000*num(mat('wax'))+fr/100*num(mat('fr'))+num(val('col'));
   unit=num(val('pk'))+num(val('lb'))+(S.t==='vela'?num(val('wk'))+num(val('jar')):0);
  }
- const lote=mc+unit*n,pc=n?lote/n:0;
- return{n,base,fr,lote,pc,mc,unit};
+ unit+=num(val('ex'));
+ const labT=num(val('min'))/60*num(mat('hora'))*(S.t==='melt'?n*w/100:1);
+ const fix=num(val('luz'))+num(val('otr'))+labT;
+ const lote=mc+fix+unit*n,pc=n?lote/n:0;
+ return{n,base,fr,lote,pc,mc,unit,fix,lab:n?labT/n:0};
 }
 function render(){
  const r=compute(),mik=S.t==='mik';
- $('res').innerHTML='<div><b>'+(mik?Math.round(r.base)+' ml':g(r.base))+'</b><span>'+(mik?'de base difusora':'de cera')+'</span></div><div><b>'+(mik?Math.round(r.fr)+' ml':g(r.fr))+'</b><span>de fragancia</span></div><div class="hl"><b>'+eur(r.pc)+'</b><span>te cuesta cada pieza</span></div><div><b>'+eur(r.lote)+'</b><span>coste del lote</span></div>';
- const a=r.mc+0.0001,u=r.unit*r.n;
- $('mix').innerHTML='<i style="width:'+(r.mc/(a+u)*100)+'%;background:var(--acc)"></i><i style="width:'+(u/(a+u)*100)+'%;background:#c9b8a3"></i>';
- $('leg').innerHTML='<span><em style="background:var(--acc)"></em>'+(mik?'Base y fragancia':'Cera, fragancia y color')+' '+eur(r.mc)+'</span><span><em style="background:#c9b8a3"></em>'+(mik?'Botella, varillas y envase':S.t==='vela'?'Vaso, mecha y envase':'Envase y etiqueta')+' '+eur(u)+'</span>';
- const sug=Math.ceil(r.pc*2.5*2)/2;
- const sp=S.sell[S.t]!==undefined&&S.sell[S.t]!==''?num(S.sell[S.t]):sug;
- if(!$('sp')){$('sell').innerHTML='<label class="f"><span>Lo vendo a (€)<small id="sg"></small></span><input id="sp" type="number" inputmode="decimal" min="0" step="0.5"></label><label class="f"><span>Comisión y envío por pieza (€)<small>web, Etsy, Wallapop o envío que pagas tú</small></span><input id="fee" type="number" inputmode="decimal" min="0" step="0.1"></label>';$('sp').oninput=e=>{S.sell[S.t]=e.target.value;save();render();};$('fee').oninput=e=>{S.fee=e.target.value;save();render();};$('fee').value=S.fee||0;}
+ $('res').innerHTML='<div><b>'+(mik?Math.round(r.base)+' ml':g(r.base))+'</b><span>'+(mik?'de base difusora':'de cera')+'</span></div><div><b>'+Math.round(r.fr).toLocaleString('es-ES')+' ml'+'</b><span>de fragancia</span></div><div class="hl"><b>'+eur(r.pc)+'</b><span>te cuesta cada pieza</span></div><div><b>'+eur(r.lote)+'</b><span>coste del lote</span></div>';
+ const u=r.unit*r.n,T=r.mc+u+r.fix+0.0001;
+ $('mix').innerHTML='<i style="width:'+(r.mc/T*100)+'%;background:var(--acc)"></i><i style="width:'+(u/T*100)+'%;background:#c9b8a3"></i><i style="width:'+(r.fix/T*100)+'%;background:#8a6f5c"></i>';
+ $('leg').innerHTML='<span><em style="background:var(--acc)"></em>'+(mik?'Base y fragancia':'Cera, fragancia y color')+' '+eur(r.mc)+'</span><span><em style="background:#c9b8a3"></em>'+(mik?'Botella, varillas y envase':S.t==='vela'?'Vaso, mecha y envase':sized()?(S.sz==='30'?'Bolsita y etiqueta':'Caja y etiqueta'):'Envase y etiqueta')+(num(val('ex'))?' (con extras)':'')+' '+eur(u)+'</span><span><em style="background:#8a6f5c"></em>Luz, tu tiempo y otros '+eur(r.fix)+'</span>';
+ const sug=sugFor(r.pc);
+ const sp=priceFor(r.pc);
+ if(!$('sp')){$('sell').innerHTML='<label class="f"><span>Lo vendo a (€)<small id="sg"></small></span><input id="sp" type="number" inputmode="decimal" min="0" step="0.5"></label><label class="f"><span>Comisión por pieza (€)<small>web, Etsy o Wallapop</small></span><input id="fee" type="number" inputmode="decimal" min="0" step="0.1"></label>';$('sp').oninput=e=>{S.sell[LK()]=e.target.value;save();render();};$('fee').oninput=e=>{S.fee=e.target.value;save();render();};$('fee').value=S.fee||0;}
  if(document.activeElement!==$('sp'))$('sp').value=sp;
- $('sg').textContent='Sugerido: '+eur(sug)+' (coste × 2,5) · a tiendas: '+eur(Math.ceil(r.pc*2*2)/2);
+ $('sg').textContent='Sugerido: '+eur(sug)+(r.lab?' (cubre tus materiales y tu tiempo)':' (coste × 2,5) · a tiendas: '+eur(Math.ceil(r.pc*2*2)/2));
  const gp=sp-r.pc-num(S.fee||0),mg=sp?gp/sp*100:0;
- $('prof').innerHTML='<div class="hl"><b>'+eur(gp)+'</b><span>ganas por pieza</span></div><div><b>'+Math.round(mg)+' %</b><span>margen</span></div><div><b>'+eur(gp*r.n)+'</b><span>ganas con el lote</span></div><div><b>'+(gp>0?Math.ceil(r.lote/sp):'—')+'</b><span>piezas vendidas para cubrir el lote</span></div>';
+ $('prof').innerHTML='<div class="hl"><b>'+eur(gp)+'</b><span>ganas por pieza</span></div><div><b>'+Math.round(mg)+' %</b><span>margen</span></div><div><b>'+eur(gp*r.n)+'</b><span>ganas con el lote</span></div><div><b>'+(gp>0?Math.ceil(r.lote/(sp-num(S.fee||0))):'—')+'</b><span>piezas vendidas para cubrir el lote</span></div>';
+ $('cmpw').hidden=S.t!=='melt';
+ $('envw').hidden=S.t!=='melt';
+ if(S.t==='melt'){
+  const E=S.env;let prod=0,cost=0,none=false;
+  ['30','50','100'].forEach(z=>{const q=num(E['q'+z]);if(!q)return;atSize(z,()=>{const c=compute();if(!c.n)none=true;prod+=q*priceFor(c.pc);cost+=q*(c.pc+num(S.fee||0));});});
+  const free=num(E.free)>0&&prod>=num(E.free),ch=prod?(free?0:num(E.ch)):0,sh=prod?num(E.box)+num(E.fill)+num(E.tr):0;
+  $('envr').innerHTML='<div><b>'+eur(prod+ch)+'</b><span>paga la clienta</span></div><div><b>'+eur(sh)+'</b><span>te cuesta enviarlo</span></div><div class="hl" style="grid-column:1/-1"><b>'+(none?'—':eur(prod+ch-cost-sh))+'</b><span>te queda del pedido, con tu hora ya pagada</span></div>';
+  $('envn').textContent=none?'Pon más cera en El lote: con esa cantidad no sale ninguna pieza de alguno de los tamaños.':!prod?'Pon cuántas piezas lleva el pedido.':free?'Este pedido llega al envío gratis: el envío lo pagas tú.':'Productos '+eur(prod)+' + envío '+eur(ch)+'.';
+ }
+ $('salen').hidden=S.t!=='melt';
+ if(S.t==='melt'){
+  const W=waxNow(),ni=$('lot').querySelector('[data-k="n"]'),ci=$('lot').querySelector('[data-k="cera"]');
+  if(ni&&document.activeElement!==ni)ni.value=val('n');
+  if(ci&&document.activeElement!==ci)ci.value=Math.round(W);
+  const left=Math.round(W*(1+num(val('f'))/100)-r.n*num(val('w')));
+  $('salen').textContent='Con '+g(W)+' de cera salen: '+[30,50,100].map(z=>fits(W,z)+' de '+z+' g').join(', o ')+'.'+(S.by==='wax'&&left>0?' En el tamaño elegido te sobran '+left+' g de mezcla, que no se cuentan en el coste.':'');
+ }
+ if(S.t==='melt')$('cmp').innerHTML='<tr><th>Tamaño</th><th>Coste</th><th>Precio</th><th>Ganas</th><th>Margen</th></tr>'+['30','50','100'].map(z=>atSize(z,()=>{const k=compute();if(!k.n)return '<tr><td>'+z+' g</td><td colspan="4">no llega la cera</td></tr>';const c=k.pc,p=priceFor(c),q=p-c-num(S.fee||0);return '<tr><td>'+z+' g</td><td>'+eur(c)+'</td><td>'+eur(p)+'</td><td>'+eur(q)+'</td><td>'+(p?Math.round(q/p*100):0)+' %</td></tr>';})).join('');
  renderSaves();
 }
 const TN={melt:'Wax melts',vela:'Vela',mik:'Mikado'};
 function renderSaves(){
- $('saves').innerHTML=S.saves.length?S.saves.map((s,i)=>'<div class="sv"><button class="ld" data-l="'+i+'">'+esc(s.name)+'<small>'+TN[s.t]+' · '+eur(s.pc)+' por pieza</small></button><button class="x" data-x="'+i+'" aria-label="Borrar receta">×</button></div>').join(''):'<p class="warn">Aún no has guardado ninguna receta.</p>';
+ $('saves').innerHTML=S.saves.length?S.saves.map((s,i)=>'<div class="sv"><button class="ld" data-l="'+i+'">'+esc(s.name)+'<small>'+TN[s.t]+(s.z&&s.z!=='otro'?' '+s.z+' g':'')+' · '+eur(s.pc)+' por pieza</small></button><button class="x" data-x="'+i+'" aria-label="Borrar receta">×</button></div>').join(''):'<p class="warn">Aún no has guardado ninguna receta.</p>';
 }
 $('type').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.t=b.dataset.t;save();form();render();};
-document.addEventListener('input',e=>{const gr=e.target.dataset.g;if(!gr)return;if(gr==='lot'){S.lot[S.t]=S.lot[S.t]||{};S.lot[S.t][e.target.dataset.k]=e.target.value;}else S.mat[e.target.dataset.k]=e.target.value;save();render();});
-$('sv').onclick=()=>{const nm=$('rn').value.trim()||TN[S.t]+' '+(S.saves.length+1);S.saves.unshift({name:nm,t:S.t,lot:Object.assign({},S.lot[S.t]||{}),sell:S.sell[S.t],pc:compute().pc});$('rn').value='';save();renderSaves();};
+$('size').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;S.sz=b.dataset.z;save();form();render();};
+document.addEventListener('input',e=>{const gr=e.target.dataset.g;if(!gr)return;if(gr==='env'){S.env[e.target.dataset.k]=e.target.value;}else if(gr==='cera'){S.by='wax';S.wax=e.target.value;}else if(gr==='lot'){if(S.t==='melt'&&e.target.dataset.k==='n')S.by='n';const q=keyFor(e.target.dataset.k);S.lot[q]=S.lot[q]||{};S.lot[q][e.target.dataset.k]=e.target.value;}else S.mat[e.target.dataset.k]=e.target.value;save();render();});
+$('sv').onclick=()=>{const nm=$('rn').value.trim()||TN[S.t]+' '+(S.saves.length+1);const snap={};LOT[S.t].forEach(x=>{snap[x[0]]=val(x[0]);});S.saves.unshift({name:nm,t:S.t,z:S.t==='melt'?S.sz:undefined,lot:snap,sell:S.sell[LK()],pc:compute().pc});$('rn').value='';save();renderSaves();};
 $('saves').onclick=e=>{const l=e.target.closest('[data-l]'),x=e.target.closest('[data-x]');
- if(l){const s=S.saves[+l.dataset.l];S.t=s.t;S.lot[s.t]=Object.assign({},s.lot);S.sell[s.t]=s.sell;save();form();render();scrollTo({top:0,behavior:'smooth'});}
+ if(l){const s=S.saves[+l.dataset.l];S.t=s.t;if(s.t==='melt'){S.sz=s.z||'otro';S.by='n';}if(sized()){Object.keys(s.lot).forEach(k=>{if(k==='w')return;const q=keyFor(k);S.lot[q]=S.lot[q]||{};S.lot[q][k]=s.lot[k];});}else S.lot[s.t]=Object.assign({},s.lot);S.sell[LK()]=s.sell;save();form();render();scrollTo({top:0,behavior:'smooth'});}
  if(x){if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='¿?';return;}S.saves.splice(+x.dataset.x,1);save();renderSaves();}
 };
 form();render();
@@ -243,17 +315,17 @@ S.lots=S.lots||[];S.ords=S.ords||[];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const fd=k=>k.split('-').reverse().join('/');
 function renderMats(){
- ['fr','wx'].forEach(t=>{$(t==='fr'?'mfr':'mwx').innerHTML=S.mats[t].map(m=>'<div class="li'+(num(m.g)<=num(m.m)?' low':'')+'"><div class="d"><b>'+esc(m.n)+'</b><small>mínimo '+num(m.m)+' g'+(num(m.g)<=num(m.m)?' · comprar':'')+'</small></div><input data-mg="'+t+':'+m.id+'" type="number" inputmode="decimal" value="'+Math.round(num(m.g))+'" aria-label="Gramos de '+esc(m.n)+'"><span style="color:var(--mut);font-size:13px">g</span><button class="x" data-mx="'+t+':'+m.id+'" aria-label="Borrar">×</button></div>').join('')||'<p class="warn">Todavía no hay ninguno.</p>';});
- const o=(t)=>S.mats[t].map(m=>'<option value="'+m.id+'">'+esc(m.n)+' ('+Math.round(num(m.g))+' g)</option>').join('');
+ ['fr','wx'].forEach(t=>{$(t==='fr'?'mfr':'mwx').innerHTML=S.mats[t].map(m=>'<div class="li'+(num(m.g)<=num(m.m)?' low':'')+'"><div class="d"><b>'+esc(m.n)+'</b><small>mínimo '+num(m.m)+(t==='fr'?' ml':' g')+(num(m.g)<=num(m.m)?' · comprar':'')+'</small></div><input data-mg="'+t+':'+m.id+'" type="number" inputmode="decimal" value="'+Math.round(num(m.g))+'" aria-label="Cantidad de '+esc(m.n)+'"><span style="color:var(--mut);font-size:13px">'+(t==='fr'?'ml':'g')+'</span><button class="x" data-mx="'+t+':'+m.id+'" aria-label="Borrar">×</button></div>').join('')||'<p class="warn">Todavía no hay ninguno.</p>';});
+ const o=(t)=>S.mats[t].map(m=>'<option value="'+m.id+'">'+esc(m.n)+' ('+Math.round(num(m.g))+(t==='fr'?' ml':' g')+')</option>').join('');
  $('lf').innerHTML='<option value="">Sin descontar</option>'+o('fr');$('lw').innerHTML='<option value="">Sin descontar</option>'+o('wx');
 }
 function renderLots(){
  const r=compute();
- $('lotinfo').textContent=TN[S.t]+': '+r.n+' piezas · '+Math.round(r.fr)+' g de fragancia · '+Math.round(r.base)+(S.t==='mik'?' ml de base':' g de cera')+'. Cámbialo en Calcular.';
+ $('lotinfo').textContent=TN[S.t]+(sized()?' de '+S.sz+' g':'')+': '+r.n+' piezas · '+Math.round(r.fr)+' ml de fragancia · '+Math.round(r.base)+(S.t==='mik'?' ml de base':' g de cera')+'. Cámbialo en Calcular.';
  if(!$('ld').value)$('ld').value=today();
  if(document.activeElement!==$('lc'))$('lc').value={melt:7,vela:14,mik:3}[S.t];
  const now=Date.now();
- $('lots').innerHTML=S.lots.length?S.lots.map((l,i)=>{const st=new Date(l.d+'T12:00').getTime(),end=st+l.c*864e5,p=l.c?Math.min(1,Math.max(0,(now-st)/(end-st))):1,ok=now>=end;return '<div class="li lot"><div class="d"><b>'+esc(l.n)+'</b><small>'+TN[l.t]+' · '+l.p+' piezas · vertido el '+fd(l.d)+'</small><div class="bar"><i style="width:'+p*100+'%"></i></div><small style="color:'+(ok?'var(--acc)':'var(--mut)')+';font-weight:500">'+(ok?'Listo para vender':'Listo el '+new Date(end).toLocaleDateString('es-ES',{day:'numeric',month:'long'}))+'</small></div><button class="x" data-lx="'+i+'" aria-label="Borrar lote">×</button></div>';}).join(''):'<p class="warn">Todavía no has registrado ningún lote.</p>';
+ $('lots').innerHTML=S.lots.length?S.lots.map((l,i)=>{const st=new Date(l.d+'T12:00').getTime(),end=st+l.c*864e5,p=l.c?Math.min(1,Math.max(0,(now-st)/(end-st))):1,ok=now>=end;return '<div class="li lot"><div class="d"><b>'+esc(l.n)+'</b><small>'+TN[l.t]+(l.z?' '+l.z+' g':'')+' · '+l.p+' piezas · vertido el '+fd(l.d)+'</small><div class="bar"><i style="width:'+p*100+'%"></i></div><small style="color:'+(ok?'var(--acc)':'var(--mut)')+';font-weight:500">'+(ok?'Listo para vender':'Listo el '+new Date(end).toLocaleDateString('es-ES',{day:'numeric',month:'long'}))+'</small></div><button class="x" data-lx="'+i+'" aria-label="Borrar lote">×</button></div>';}).join(''):'<p class="warn">Todavía no has registrado ningún lote.</p>';
 }
 function renderOrds(){
  const ST=['Pendiente','Hecho','Entregado'],SC=['#f3dcc9','#e2e8d6','#d6e4ef'];
@@ -268,7 +340,7 @@ $('c2').addEventListener('click',e=>{const b=e.target.closest('[data-mx]');if(!b
 $('madd').onclick=()=>{const n=$('mn').value.trim();if(!n){$('mn').focus();return;}const t=$('mt').value;S.mats[t].push({id:t+Date.now(),n,g:num($('mg').value),m:t==='fr'?100:500});$('mn').value='';$('mg').value='';save();renderMats();};
 $('ladd').onclick=()=>{const r=compute(),f=S.mats.fr.find(m=>m.id===$('lf').value),w=S.mats.wx.find(m=>m.id===$('lw').value);
  if(f)f.g=Math.max(0,num(f.g)-r.fr);if(w&&S.t!=='mik')w.g=Math.max(0,num(w.g)-r.base);
- S.lots.unshift({n:$('ln').value.trim()||(f?f.n.replace(' (ejemplo)',''):TN[S.t]),t:S.t,p:r.n,d:$('ld').value||today(),c:num($('lc').value)});
+ S.lots.unshift({n:$('ln').value.trim()||(f?f.n.replace(' (ejemplo)',''):TN[S.t]),t:S.t,z:sized()?S.sz:'',p:r.n,d:$('ld').value||today(),c:num($('lc').value)});
  $('ln').value='';save();renderExtra();};
 $('lots').onclick=e=>{const b=e.target.closest('[data-lx]');if(!b)return;if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='¿?';return;}S.lots.splice(+b.dataset.lx,1);save();renderLots();};
 $('padd').onclick=()=>{const c=$('pc').value.trim();if(!c){$('pc').focus();return;}S.ords.unshift({c,w:$('pp').value.trim(),p:num($('pr').value),d:$('pd').value,s:0,pg:false});['pc','pp','pr','pd'].forEach(x=>{$(x).value='';});save();renderOrds();};
